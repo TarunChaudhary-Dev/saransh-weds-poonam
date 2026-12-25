@@ -40,9 +40,14 @@
         vid.defaultMuted = true;
         vid.playsInline = true;
         vid.src = src;
+        const isDoors = key === "doorsGanesha";
         const showVid = () => {
           vid.classList.add("has-video");
-          vid.play?.().catch(() => {});
+          if (!isDoors) {
+            vid.play?.().catch(() => {});
+          } else {
+            try { vid.pause(); vid.currentTime = 0; } catch {}
+          }
         };
         vid.addEventListener("loadeddata", showVid, { once: true });
         vid.addEventListener("canplay", showVid, { once: true });
@@ -225,23 +230,64 @@
   }
 
   const jhoolaStage = $("#ganeshaJhoolaStage");
+  const doorsVid = $("#vid-doorsGanesha");
+  let revealFinished = false;
+
+  function finishOpeningToPortal(delayVeilMs = 0) {
+    if (revealFinished) return;
+    revealFinished = true;
+    openTimers.push(setTimeout(() => jhoolaStage?.classList.remove("show"), delayVeilMs));
+    openTimers.push(setTimeout(() => organzaVeil.classList.add("rise"), delayVeilMs + 260));
+    openTimers.push(setTimeout(() => {
+      document.body.classList.remove("locked");
+      document.body.classList.add("revealed");
+    }, delayVeilMs + 760));
+    openTimers.push(setTimeout(() => overlay.classList.add("finished"), delayVeilMs + 1700));
+  }
+
+  function skipOpeningFast() {
+    if (openingStarted) return;
+    openingStarted = true;
+    revealFinished = true;
+    clearOpen();
+    overlay.classList.add("untying");
+    doorStage.classList.add("open");
+    jhoolaStage?.classList.remove("show");
+    organzaVeil.classList.add("rise");
+    document.body.classList.remove("locked");
+    document.body.classList.add("revealed");
+    openTimers.push(setTimeout(() => overlay.classList.add("finished"), 420));
+  }
+
   function triggerOpening(fromDrag = false) {
     if (openingStarted) return;
     openingStarted = true;
+    revealFinished = false;
     clearOpen();
-    animatePullTo(96, fromDrag ? 200 : 480, () => {
+    animatePullTo(96, fromDrag ? 200 : 460, () => {
       overlay.classList.add("untying");
       jhoolaStage?.classList.add("show");
-      // Peacock doors part -> Ganesha swinging on peacock jhoola revealed!
-      openTimers.push(setTimeout(() => doorStage.classList.add("open"), 120));
-      // Hold the swinging Ganesha blessing briefly (like 0:05–0:11 of ref video), then lift organza veil into the portal!
-      openTimers.push(setTimeout(() => jhoolaStage?.classList.remove("show"), 2650));
-      openTimers.push(setTimeout(() => organzaVeil.classList.add("rise"), 2900));
-      openTimers.push(setTimeout(() => {
-        document.body.classList.remove("locked");
-        document.body.classList.add("revealed");
-      }, 3400));
-      openTimers.push(setTimeout(() => overlay.classList.add("finished"), 4400));
+
+      const hasDoorsVid = doorsVid && doorsVid.classList.contains("has-video");
+      if (hasDoorsVid) {
+        try {
+          doorsVid.pause();
+          doorsVid.currentTime = 0;
+          doorsVid.playbackRate = 0.78;
+        } catch {}
+        doorStage.classList.add("video-reveal");
+        doorsVid.play?.().catch(() => {
+          doorStage.classList.remove("video-reveal");
+          doorStage.classList.add("open");
+        });
+        doorsVid.addEventListener("ended", () => finishOpeningToPortal(950), { once: true });
+        // Safety fallback (~5.1s playback + 0.95s Ganesha blessing hold)
+        openTimers.push(setTimeout(() => finishOpeningToPortal(0), 6200));
+      } else {
+        // Fallback: CSS 3D swinging gates + SVG Ganesha jhoola
+        openTimers.push(setTimeout(() => doorStage.classList.add("open"), 120));
+        finishOpeningToPortal(2650);
+      }
     });
   }
 
@@ -249,11 +295,15 @@
     closeDrawer();
     clearOpen();
     openingStarted = false;
+    revealFinished = false;
     currentPull = 0;
     window.scrollTo({ top: 0, behavior: "instant" });
     overlay.classList.remove("finished", "untying");
     jhoolaStage?.classList.remove("show");
-    doorStage.classList.remove("open");
+    doorStage.classList.remove("open", "video-reveal");
+    if (doorsVid) {
+      try { doorsVid.pause(); doorsVid.currentTime = 0; } catch {}
+    }
     organzaVeil.classList.remove("rise");
     if (pullCueEl) pullCueEl.style.opacity = "";
     updateRibbonPhysics(0);
@@ -296,7 +346,7 @@
     el.addEventListener("pointerup", endDrag);
     el.addEventListener("pointercancel", endDrag);
   });
-  skipBtn?.addEventListener("click", () => triggerOpening(false));
+  skipBtn?.addEventListener("click", skipOpeningFast);
 
   /* ---------- 5. Ambient Thematic Particles (Marigold / Sparks / Embers) ---------- */
   function spawnParticles() {

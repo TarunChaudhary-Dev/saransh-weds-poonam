@@ -204,6 +204,15 @@ body.revealed .chapter-rail {
   overflow: hidden;
 }
 .ganesha-jhoola-stage.show { opacity: 1; }
+#vid-doorsGanesha.has-video ~ .jhoola-burst,
+#vid-doorsGanesha.has-video ~ .jhoola-pendulum {
+  display: none;
+}
+#vid-doorsGanesha {
+  object-fit: cover;
+  object-position: center center;
+  z-index: 2;
+}
 .jhoola-burst {
   position: absolute;
   inset: 0;
@@ -319,9 +328,14 @@ body.revealed .chapter-rail {
   top: 0;
   bottom: 0;
   width: 200%;
-  background-image: url("assets/door_bg.jpg?v=6");
+  background-image: url("assets/videos/01_doors_poster.jpg?v=12");
   background-size: cover;
   background-position: center;
+}
+.door-stage.video-reveal {
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  pointer-events: none;
 }
 .door-art-left { left: 0; }
 .door-art-right { right: 0; }
@@ -341,7 +355,7 @@ body.revealed .chapter-rail {
 .door-stage.open .door-right { transform: rotateY(102deg); opacity: 0.92; }
 .door-stage.open .door-gate-shade { opacity: 0.88; }
 
-.door-seam-shadow { position: absolute; top: 0; bottom: 0; width: 12px; pointer-events: none; }
+.door-seam-shadow { position: absolute; top: 0; bottom: 0; width: 12px; pointer-events: none; opacity: 0.28; }
 .door-left .door-seam-shadow { right: 0; border-right: 1px solid rgba(214, 178, 103, 0.34); }
 .door-right .door-seam-shadow { left: 0; border-left: 1px solid rgba(214, 178, 103, 0.34); }
 
@@ -350,6 +364,7 @@ body.revealed .chapter-rail {
   top: 0;
   bottom: 0;
   width: 1px;
+  opacity: 0.22;
   background: linear-gradient(to bottom, rgba(214, 178, 103, 0.2), rgba(244, 220, 160, 0.42), rgba(214, 178, 103, 0.2));
 }
 .door-left .door-inner-border { right: 2px; }
@@ -358,7 +373,8 @@ body.revealed .chapter-rail {
 .cover-chrome {
   position: absolute;
   inset: 0;
-  z-index: 6;
+  z-index: 10;
+  transform: translateZ(2px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -367,11 +383,24 @@ body.revealed .chapter-rail {
 }
 
 .cover-header {
+  position: relative;
+  z-index: 2;
   text-align: center;
   margin-top: 4svh;
   transition: opacity 0.42s ease, transform 0.5s ease;
-  filter: drop-shadow(0 2px 12px rgba(4, 14, 11, 0.85));
+  filter: drop-shadow(0 2px 14px rgba(4, 14, 11, 0.92));
 }
+.cover-top-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44%;
+  background: linear-gradient(to bottom, rgba(5, 16, 12, 0.82) 0%, rgba(5, 16, 12, 0.46) 58%, transparent 100%);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.opening-overlay.untying .cover-top-scrim { opacity: 0; }
 .opening-overlay.untying .cover-header { opacity: 0; transform: translateY(-14px); }
 
 .ganesha-mark { width: 46px; height: 44px; margin: 0 auto 6px; color: var(--gold-bright); }
@@ -1148,9 +1177,59 @@ body.revealed .chapter-rail {
    CHAPTER 4: SANGEET NIGHT — CONCERT STAGE & SPOTLIGHTS
    ============================================================ */
 .sangeet-chapter {
+  justify-content: space-between;
+  padding: max(22px, 3.2svh) 16px 24px;
   background: radial-gradient(circle at 50% 18%, #291c52 0%, #101730 48%, #071914 100%);
 }
 .sangeet-stage { position: absolute; inset: 0; overflow: hidden; }
+
+/* Hide fake CSS stage elements when real Google Flow concert video plays */
+.sangeet-stage .chapter-video.has-video ~ .sangeet-stars,
+.sangeet-stage .chapter-video.has-video ~ .spot-beam,
+.sangeet-stage .chapter-video.has-video ~ .stage-chandelier,
+.sangeet-stage .chapter-video.has-video ~ .stage-floor,
+.sangeet-stage .chapter-video.has-video ~ .confetti-layer {
+  display: none;
+}
+.shade-sangeet-top {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(to bottom, rgba(12, 8, 22, 0.56) 0%, transparent 28%);
+  pointer-events: none;
+}
+.shade-sangeet-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(12, 8, 22, 0.62) 0%, transparent 24%);
+  pointer-events: none;
+}
+.sangeet-compact {
+  width: min(80%, 296px) !important;
+  padding: 5px !important;
+  border-radius: 20px !important;
+}
+.sangeet-compact .marquee-inner {
+  padding: 12px 16px 13px !important;
+  border-radius: 15px !important;
+  background: rgba(13, 12, 22, 0.78) !important;
+  backdrop-filter: blur(8px);
+}
+.sangeet-compact .marquee-title {
+  font-size: 2.55rem !important;
+}
+.marquee-meta-inline {
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+  margin-top: 3px;
+}
+.sangeet-compact .marquee-venue {
+  font-size: 0.62rem !important;
+  margin: 4px 0 0 !important;
+}
 
 .sangeet-stars {
   position: absolute;
@@ -1656,19 +1735,62 @@ body.revealed .chapter-rail {
 .travel-label { font-family: var(--font-sans); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #84601f; }
 .travel-text { font-size: 0.94rem; line-height: 1.4; color: var(--ink-muted); }
 
-.invite-footer {
-  text-align: center; padding: 44px 24px 96px;
-  background: linear-gradient(180deg, #103229 0%, #071914 100%);
-  border-top: 1px solid rgba(214, 178, 103, 0.22);
+.closing-chapter {
+  position: relative;
+  min-height: 100svh;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  background: #0d1226;
+  border-top: 1px solid rgba(214, 178, 103, 0.3);
 }
-.footer-monogram {
-  width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 50%;
-  border: 1px solid rgba(214, 178, 103, 0.62); display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-script); font-size: 1.04rem; white-space: nowrap; color: var(--gold-bright);
+.shade-closing {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 12, 28, 0.18) 0%,
+    rgba(8, 12, 28, 0.08) 38%,
+    rgba(8, 12, 28, 0.45) 68%,
+    rgba(6, 10, 22, 0.62) 100%
+  );
+  pointer-events: none;
 }
-.footer-names { font-size: 1.5rem; }
-.footer-meta { font-size: 0.94rem; color: rgba(244, 220, 160, 0.78); margin-top: 2px; }
-.footer-tag { font-family: var(--font-sans); font-size: 0.68rem; letter-spacing: 0.14em; color: var(--gold); margin: 12px 0 18px; }
+.closing-crest {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  z-index: 6;
+  width: min(72%, 276px);
+  padding: 20px 18px 18px;
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(16, 28, 36, 0.82) 0%, rgba(10, 24, 24, 0.86) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(244, 214, 148, 0.58);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.52), inset 0 0 0 4px rgba(244, 214, 148, 0.14);
+}
+.closing-crest.in-view {
+  transform: translate(-50%, -50%) scale(1);
+}
+.closing-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: rgba(248, 228, 184, 0.92);
+  margin: 0 0 2px;
+}
+.invite-footer .footer-monogram {
+  width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 50%;
+  border: 1px solid rgba(214, 178, 103, 0.68); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-script); font-size: 0.98rem; white-space: nowrap; color: var(--gold-bright);
+}
+.invite-footer .footer-names { font-size: 1.56rem; margin-top: 2px; }
+.invite-footer .footer-meta { font-size: 0.84rem; letter-spacing: 0.06em; color: rgba(244, 220, 160, 0.84); margin-top: 4px; }
+.invite-footer .footer-tag { font-family: var(--font-sans); font-size: 0.64rem; letter-spacing: 0.14em; color: var(--gold); margin: 8px 0 12px; }
 
 /* Floating Replay / Menu FAB */
 .fab-btn {

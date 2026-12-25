@@ -130,14 +130,14 @@ window.INVITATION_CONFIG = {
   // Drop your generated MP4s into assets/videos/ and fill the paths below.
   // Empty ("") uses the built-in artwork smoothly with zero 404 errors.
   videos: {
-    doorsGanesha: "",                                      // e.g. "assets/videos/01_doors_ganesha.mp4"
-    mehandi: "assets/videos/02_mehandi_butterfly.mp4?v=10",
-    haldi: "assets/videos/03_haldi_vespa.mp4?v=10",
-    carnival: "assets/videos/04_carnival_walk.mp4?v=10",
-    sangeet: "",                                           // e.g. "assets/videos/05_sangeet_dance.mp4"
-    lotusVarmala: "assets/videos/06_lotus_varmala.mp4?v=10",
-    pheraAgni: "assets/videos/07_phera_agni.mp4?v=10",
-    closingArch: ""                                        // e.g. "assets/videos/08_closing_lotus_arch.mp4"
+    doorsGanesha: "assets/videos/01_doors_ganesha.mp4?v=12",
+    mehandi: "assets/videos/02_mehandi_butterfly.mp4?v=12",
+    haldi: "assets/videos/03_haldi_vespa.mp4?v=12",
+    carnival: "assets/videos/04_carnival_walk.mp4?v=12",
+    sangeet: "assets/videos/05_sangeet_dance.mp4?v=12",
+    lotusVarmala: "assets/videos/06_lotus_varmala.mp4?v=12",
+    pheraAgni: "assets/videos/07_phera_agni.mp4?v=12",
+    closingArch: "assets/videos/08_closing_lotus_arch.mp4?v=12"
   },
 
   hashtags: "#SaranshWedsPoonam",

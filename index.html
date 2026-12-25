@@ -21,7 +21,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body class="locked">
   <div class="desktop-backdrop" aria-hidden="true"></div>
@@ -41,6 +41,7 @@
       <button type="button" class="rail-dot" data-target="#phera-ceremony" title="Sacred Pheras"></button>
       <button type="button" class="rail-dot" data-target="#save-the-date" title="Save the Date"></button>
       <button type="button" class="rail-dot" data-target="#venue" title="Venue"></button>
+      <button type="button" class="rail-dot" data-target="#closing" title="Blessings"></button>
     </nav>
 
     <!-- ============================================================
@@ -57,7 +58,7 @@
 
       <!-- Swinging Peacock-Feather Ganesha Jhoola Interlude (shown as doors part; swaps to 01_doors_ganesha.mp4 when provided!) -->
       <div class="ganesha-jhoola-stage" id="ganeshaJhoolaStage" aria-hidden="true">
-        <video class="chapter-video" id="vid-doorsGanesha" autoplay loop muted playsinline></video>
+        <video class="chapter-video" id="vid-doorsGanesha" poster="assets/videos/01_doors_poster.jpg" muted playsinline webkit-playsinline preload="auto"></video>
         <div class="jhoola-burst"></div>
         <div class="jhoola-pendulum" id="jhoolaPendulum">
           <div class="jhoola-chain"></div>
@@ -124,6 +125,7 @@
       </div>
 
       <div class="cover-chrome" id="coverChrome">
+        <div class="cover-top-scrim" aria-hidden="true"></div>
         <div class="cover-header" id="coverHeader">
           <div class="ganesha-mark" aria-hidden="true">
             <svg viewBox="0 0 80 76" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -359,7 +361,7 @@
     <section class="story-chapter sangeet-chapter" id="sangeet">
       <!-- Pure CSS/SVG Volumetric Concert Stage & Sweeping Spotlights -->
       <div class="sangeet-stage" aria-hidden="true">
-        <video class="chapter-video" id="vid-sangeet" autoplay loop muted playsinline></video>
+        <video class="chapter-video" id="vid-sangeet" poster="assets/videos/05_sangeet_poster.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
         <div class="sangeet-stars"></div>
         <div class="spot-beam beam-1"></div>
         <div class="spot-beam beam-2"></div>
@@ -381,23 +383,27 @@
         </div>
         <div class="stage-floor"></div>
         <div class="confetti-layer" id="confettiLayer"></div>
+        <div class="shade-sangeet-top"></div>
+        <div class="shade-sangeet-bottom"></div>
       </div>
 
-      <!-- Scalloped Black & Gold Marquee Plaque (inspired by DaDNy52hsUR!) -->
-      <div class="sangeet-marquee reveal-pop">
+      <!-- Compact Black & Gold Marquee Plaque cleanly placed in ceiling sky above dancing couple! -->
+      <div class="sangeet-marquee sangeet-compact reveal-pop">
         <div class="marquee-inner">
-          <span class="marquee-eyebrow">An Evening of Rhythm &amp; Sparkle</span>
           <h3 class="marquee-title gold-shimmer" id="ev-sangeet-title">Sangeet</h3>
-          <div class="marquee-divider" aria-hidden="true"><span></span>✦<span></span></div>
-          <p class="marquee-date" id="ev-sangeet-date">13 April 2030</p>
-          <p class="marquee-time" id="ev-sangeet-time">7:30 PM Onwards</p>
+          <p class="marquee-meta-inline">
+            <span id="ev-sangeet-date">13 April 2030</span> · <span id="ev-sangeet-time">7:30 PM Onwards</span>
+          </p>
           <p class="marquee-venue" id="ev-sangeet-venue">The Glasshouse Terrace</p>
-          <p class="marquee-desc" id="ev-sangeet-desc">Glamorous performances, champagne toasts &amp; dancing under golden spotlights.</p>
-          <button type="button" class="glass-cal-btn" data-ev-cal="sangeet">+ Save to Calendar</button>
         </div>
       </div>
 
-      <div class="chapter-footer-tag">
+      <div class="video-bottom-bar reveal-up">
+        <span class="chapter-pill-dark" id="ev-sangeet-desc">Spotlight dance, golden confetti &amp; royal evening</span>
+        <button type="button" class="glass-cal-btn" data-ev-cal="sangeet">+ Save to Calendar</button>
+      </div>
+
+      <div class="chapter-footer-tag" hidden>
         <span class="chapter-index">03 / 05</span>
       </div>
     </section>
@@ -612,14 +618,23 @@
       </div>
     </section>
 
-    <footer class="invite-footer">
-      <div class="footer-monogram" data-bind="monogram">S &amp; P</div>
-      <p class="footer-names gold-shimmer">
-        <span data-bind="bride.firstName">Saransh</span> &amp; <span data-bind="groom.firstName">Poonam</span>
-      </p>
-      <p class="footer-meta"><span data-bind="weddingDateDisplay">14 April 2030</span> • <span data-bind="city">Mussoorie</span></p>
-      <p class="footer-tag" data-bind="hashtags">#SaranshWedsPoonam</p>
-      <button type="button" class="underline-action footer-replay" id="footerReplayBtn">Replay opening gates</button>
+    <footer class="story-chapter closing-chapter invite-footer" id="closing">
+      <div class="chapter-bg parallax-bg" data-speed="0.05">
+        <video class="chapter-video" id="vid-closingArch" poster="assets/videos/08_closing_poster.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
+        <div class="shade-closing" aria-hidden="true"></div>
+      </div>
+
+      <!-- Frosted emerald-gold crest centered cleanly over the floral arch -->
+      <div class="closing-crest reveal-pop">
+        <div class="footer-monogram" data-bind="monogram">S &amp; P</div>
+        <p class="closing-eyebrow" data-bind="closingLine">With love &amp; blessings,</p>
+        <p class="footer-names gold-shimmer">
+          <span data-bind="bride.firstName">Saransh</span> &amp; <span data-bind="groom.firstName">Poonam</span>
+        </p>
+        <p class="footer-meta"><span data-bind="weddingDateDisplay">14 April 2030</span> • <span data-bind="city">Mussoorie</span></p>
+        <p class="footer-tag" data-bind="hashtags">#SaranshWedsPoonam</p>
+        <button type="button" class="underline-action footer-replay" id="footerReplayBtn">Replay opening gates</button>
+      </div>
     </footer>
 
     <!-- Floating Replay / Menu Button ONLY (Zero Audio!) -->
@@ -650,6 +665,7 @@
         <li><a href="#phera-ceremony" data-nav>Sacred Pheras</a></li>
         <li><a href="#save-the-date" data-nav>Save the Date</a></li>
         <li><a href="#venue" data-nav>The Venue</a></li>
+        <li><a href="#closing" data-nav>With Blessings</a></li>
       </ul>
       <div class="drawer-actions">
         <button type="button" class="pill-outline-btn" id="drawerReplayBtn">Replay Opening Gates</button>
@@ -659,7 +675,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
 
-  <script src="config.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="config.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
