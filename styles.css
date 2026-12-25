@@ -1591,7 +1591,7 @@ body.revealed .chapter-rail {
 .blessing-parchment {
   position: relative;
   width: min(92%, 346px);
-  margin: 14px auto 48px;
+  margin: 44px auto 12px;
   border-radius: 14px;
   overflow: hidden;
   background: var(--paper);
