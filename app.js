@@ -65,6 +65,13 @@
       $("#ev-haldi-venue").textContent = ev.haldi.venue;
       $("#ev-haldi-desc").textContent = ev.haldi.description;
     }
+    if (ev.carnival && $("#ev-carnival-title")) {
+      $("#ev-carnival-title").textContent = ev.carnival.title;
+      $("#ev-carnival-sub").textContent = ev.carnival.subtitle || "Celebration";
+      $("#ev-carnival-date").textContent = `${ev.carnival.day} · ${ev.carnival.time}`;
+      $("#ev-carnival-venue").textContent = ev.carnival.venue;
+      $("#ev-carnival-desc").textContent = ev.carnival.description;
+    }
     if (ev.sangeet) {
       $("#ev-sangeet-title").textContent = ev.sangeet.title;
       $("#ev-sangeet-date").textContent = ev.sangeet.day;

@@ -1054,6 +1054,97 @@ body.revealed .chapter-rail {
 }
 
 /* ============================================================
+   CHAPTER 4: CARNIVAL CELEBRATION (PASTEL IRIDESCENT 3D VIDEO)
+   ============================================================ */
+.carnival-chapter {
+  justify-content: space-between;
+  padding: max(26px, 4svh) 16px 24px;
+  background: #eadde8;
+}
+.shade-carnival-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(96, 68, 98, 0.34) 0%, transparent 24%);
+  pointer-events: none;
+}
+.plaque-carnival {
+  width: min(82%, 294px);
+  padding: 13px 18px 15px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255, 248, 252, 0.88), rgba(242, 228, 246, 0.84));
+  border: 1.8px solid rgba(196, 134, 168, 0.78);
+  box-shadow: 0 14px 36px rgba(108, 68, 108, 0.2), inset 0 0 0 3px rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(8px);
+}
+.carnival-eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8f4f79;
+}
+.plaque-title-carnival {
+  font-family: var(--font-script);
+  font-size: 2.75rem;
+  font-weight: 400;
+  color: #69355c;
+  line-height: 1;
+}
+.plaque-date-carnival {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: #6b4360;
+  margin-top: 3px;
+}
+.plaque-venue-carnival {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: #7c526f;
+}
+.chapter-pill-pastel {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: #4f2844;
+  background: rgba(255, 246, 252, 0.86);
+  border: 1px solid rgba(192, 132, 164, 0.5);
+  backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+.glass-cal-btn.carnival-cal-btn {
+  background: rgba(114, 58, 96, 0.82);
+  border-color: rgba(255, 232, 246, 0.65);
+  color: #fff6fa;
+}
+
+/* ============================================================
+   CHAPTER 8: LIVE SACRED PHERAS AROUND AGNI (FULL-BLEED 3D VIDEO)
+   ============================================================ */
+.phera-ceremony-chapter {
+  justify-content: flex-end;
+  padding: 0 18px 26px;
+  background: #231416;
+}
+.shade-phera-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(22, 10, 12, 0.52) 0%, transparent 22%);
+  pointer-events: none;
+}
+.phera-ceremony-caption {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+}
+
+/* ============================================================
    CHAPTER 4: SANGEET NIGHT — CONCERT STAGE & SPOTLIGHTS
    ============================================================ */
 .sangeet-chapter {

@@ -21,7 +21,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body class="locked">
   <div class="desktop-backdrop" aria-hidden="true"></div>
@@ -34,9 +34,11 @@
       <button type="button" class="rail-dot active" data-target="#portal" title="Welcome"></button>
       <button type="button" class="rail-dot" data-target="#mehandi" title="Mehandi"></button>
       <button type="button" class="rail-dot" data-target="#haldi" title="Haldi"></button>
+      <button type="button" class="rail-dot" data-target="#carnival" title="Carnival"></button>
       <button type="button" class="rail-dot" data-target="#sangeet" title="Sangeet"></button>
       <button type="button" class="rail-dot" data-target="#varmala" title="Varmala"></button>
       <button type="button" class="rail-dot" data-target="#pheras" title="Phera"></button>
+      <button type="button" class="rail-dot" data-target="#phera-ceremony" title="Sacred Pheras"></button>
       <button type="button" class="rail-dot" data-target="#save-the-date" title="Save the Date"></button>
       <button type="button" class="rail-dot" data-target="#venue" title="Venue"></button>
     </nav>
@@ -330,7 +332,29 @@
     </section>
 
     <!-- ============================================================
-         CHAPTER 4: SANGEET NIGHT — CINEMATIC SPOTLIGHT STAGE
+         CHAPTER 4: CARNIVAL CELEBRATION (LIVE 3D RUNWAY WALK VIDEO)
+         ============================================================ -->
+    <section class="story-chapter carnival-chapter" id="carnival">
+      <div class="chapter-bg parallax-bg" data-speed="0.06">
+        <video class="chapter-video" id="vid-carnival" poster="assets/videos/04_carnival_poster.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
+        <div class="shade-carnival-bottom" aria-hidden="true"></div>
+      </div>
+
+      <div class="ornate-plaque plaque-carnival reveal-up">
+        <span class="carnival-eyebrow" id="ev-carnival-sub">Celebration</span>
+        <h3 class="plaque-title-carnival" id="ev-carnival-title">Carnival</h3>
+        <p class="plaque-date-carnival" id="ev-carnival-date">14 April 2030 · 2:00 PM Onwards</p>
+        <p class="plaque-venue-carnival" id="ev-carnival-venue">The Pastel Promenade</p>
+      </div>
+
+      <div class="video-bottom-bar reveal-up">
+        <span class="chapter-pill-pastel" id="ev-carnival-desc">Whimsical pastel walkway &amp; carousel celebrations</span>
+        <button type="button" class="glass-cal-btn carnival-cal-btn" data-ev-cal="carnival">+ Save to Calendar</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 5: SANGEET NIGHT — CINEMATIC SPOTLIGHT STAGE
          ============================================================ -->
     <section class="story-chapter sangeet-chapter" id="sangeet">
       <!-- Pure CSS/SVG Volumetric Concert Stage & Sweeping Spotlights -->
@@ -409,7 +433,6 @@
     <section class="story-chapter phera-chapter" id="pheras">
       <!-- Sunset mirror lake + bobbing glowing lotus lamps -->
       <div class="phera-lake-bg" aria-hidden="true">
-        <video class="chapter-video" id="vid-pheraAgni" autoplay loop muted playsinline></video>
         <div class="sunset-sun"></div>
         <div class="horizon-mist"></div>
         <div class="lake-surface"></div>
@@ -465,7 +488,21 @@
     </section>
 
     <!-- ============================================================
-         CHAPTER 7: INVITATION NOTE & SAVE THE DATE CALENDAR
+         CHAPTER 8: LIVE SACRED PHERAS AROUND AGNI (FULL-BLEED 3D VIDEO)
+         ============================================================ -->
+    <section class="story-chapter phera-ceremony-chapter" id="phera-ceremony">
+      <div class="chapter-bg parallax-bg" data-speed="0.06">
+        <video class="chapter-video" id="vid-pheraAgni" poster="assets/videos/07_phera_poster.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
+        <div class="shade-phera-bottom" aria-hidden="true"></div>
+      </div>
+
+      <div class="phera-ceremony-caption reveal-up">
+        <span class="chapter-pill-dark">Seven Sacred Vows</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 9: INVITATION NOTE & SAVE THE DATE CALENDAR
          ============================================================ -->
     <section class="story-block savedate-section" id="save-the-date">
       <div class="emerald-divider-strip" aria-hidden="true"></div>
@@ -606,9 +643,11 @@
         <li><a href="#portal" data-nav>Peacock Portal</a></li>
         <li><a href="#mehandi" data-nav>Mehandi</a></li>
         <li><a href="#haldi" data-nav>Haldi · Vespa Entry</a></li>
+        <li><a href="#carnival" data-nav>Carnival Celebration</a></li>
         <li><a href="#sangeet" data-nav>Sangeet Night</a></li>
         <li><a href="#varmala" data-nav>Lotus Varmala</a></li>
         <li><a href="#pheras" data-nav>Phera · Mughal Arch</a></li>
+        <li><a href="#phera-ceremony" data-nav>Sacred Pheras</a></li>
         <li><a href="#save-the-date" data-nav>Save the Date</a></li>
         <li><a href="#venue" data-nav>The Venue</a></li>
       </ul>
@@ -620,7 +659,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
 
-  <script src="config.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="config.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

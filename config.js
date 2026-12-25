@@ -69,6 +69,17 @@ window.INVITATION_CONFIG = {
       startISO: "2030-04-14T09:30:00",
       endISO: "2030-04-14T12:00:00"
     },
+    carnival: {
+      id: "carnival",
+      title: "Carnival",
+      subtitle: "Celebration",
+      day: "14 April 2030",
+      time: "2:00 PM Onwards",
+      venue: "The Pastel Promenade",
+      description: "Whimsical pastel walkway, carousel joy & sunlit afternoon celebrations.",
+      startISO: "2030-04-14T14:00:00",
+      endISO: "2030-04-14T16:30:00"
+    },
     sangeet: {
       id: "sangeet",
       title: "Sangeet",
@@ -120,12 +131,12 @@ window.INVITATION_CONFIG = {
   // Empty ("") uses the built-in artwork smoothly with zero 404 errors.
   videos: {
     doorsGanesha: "",                                      // e.g. "assets/videos/01_doors_ganesha.mp4"
-    mehandi: "assets/videos/02_mehandi_butterfly.mp4?v=9",
-    haldi: "assets/videos/03_haldi_vespa.mp4?v=9",
-    carnival: "",                                          // e.g. "assets/videos/04_carnival_walk.mp4"
+    mehandi: "assets/videos/02_mehandi_butterfly.mp4?v=10",
+    haldi: "assets/videos/03_haldi_vespa.mp4?v=10",
+    carnival: "assets/videos/04_carnival_walk.mp4?v=10",
     sangeet: "",                                           // e.g. "assets/videos/05_sangeet_dance.mp4"
-    lotusVarmala: "assets/videos/06_lotus_varmala.mp4?v=9",
-    pheraAgni: "",                                         // e.g. "assets/videos/07_phera_agni.mp4"
+    lotusVarmala: "assets/videos/06_lotus_varmala.mp4?v=10",
+    pheraAgni: "assets/videos/07_phera_agni.mp4?v=10",
     closingArch: ""                                        // e.g. "assets/videos/08_closing_lotus_arch.mp4"
   },
 
