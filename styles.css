@@ -173,6 +173,109 @@ body.revealed .chapter-rail {
 .organza-veil.rise { transform: translateY(-106%); }
 .organza-inner { position: relative; width: 100%; height: 100%; }
 
+/* Full-bleed embedded MP4 video slot (auto-hidden when empty) */
+.chapter-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.chapter-video.has-video {
+  opacity: 1;
+}
+
+/* Swinging Ganesha Jhoola Reveal Interlude (matches 0:05–0:11 of ref MP4!) */
+.ganesha-jhoola-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 44%, #2a3e37 0%, #13251f 55%, #071612 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.75s ease;
+  overflow: hidden;
+}
+.ganesha-jhoola-stage.show { opacity: 1; }
+.jhoola-burst {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 224, 146, 0.48) 0%, rgba(214, 168, 72, 0.14) 38%, transparent 68%);
+  animation: burstPulse 2.8s ease-in-out infinite alternate;
+}
+@keyframes burstPulse { 0% { opacity: 0.55; } 100% { opacity: 1; } }
+
+.jhoola-pendulum {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  margin-top: -18svh;
+  animation: jhoolaSwing 2.6s ease-in-out infinite;
+}
+@keyframes jhoolaSwing {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(4px); }
+}
+.jhoola-chain {
+  width: 4px;
+  height: 15svh;
+  background: repeating-linear-gradient(to bottom, #f4d88c 0px, #f4d88c 5px, #8b621c 5px, #8b621c 9px);
+  border-radius: 4px;
+}
+.jhoola-crown-orb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff0bd, #b98c36);
+  box-shadow: 0 0 18px rgba(244, 216, 140, 0.65);
+  margin-bottom: -8px;
+}
+.jhoola-ring {
+  width: 210px;
+  height: 238px;
+  border-radius: 50%;
+  padding: 12px;
+  background: conic-gradient(from 0deg, #1b6058, #d4ab53, #0f453f, #e8c775, #1b6058, #d4ab53, #1b6058);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62), 0 0 36px rgba(214, 178, 103, 0.35);
+}
+.jhoola-ring-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 232, 172, 0.25), rgba(14, 38, 32, 0.88) 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid rgba(244, 216, 140, 0.72);
+}
+.jhoola-rope {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 76%;
+  background: linear-gradient(to bottom, #f4d88c, #a4792c);
+}
+.rope-l { left: 26%; transform: rotate(-6deg); }
+.rope-r { right: 26%; transform: rotate(6deg); }
+.jhoola-ganesha-svg {
+  width: 146px;
+  height: 146px;
+  margin-top: 16px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.52));
+}
+
 .organza-img {
   width: 100%;
   height: 100%;

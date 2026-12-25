@@ -115,6 +115,20 @@ window.INVITATION_CONFIG = {
     stayNote: "Guest suites have been reserved on-site for 13–15 April 2030."
   },
 
+  // Optional Google Flow (Veo) 3D Video Clips (9:16 silent MP4s)
+  // Drop your generated MP4s into assets/videos/ and fill the paths below.
+  // Empty ("") uses the built-in artwork smoothly with zero 404 errors.
+  videos: {
+    doorsGanesha: "",     // e.g. "assets/videos/01_doors_ganesha.mp4"
+    mehandi: "",          // e.g. "assets/videos/02_mehandi_butterfly.mp4"
+    haldi: "",            // e.g. "assets/videos/03_haldi_vespa.mp4"
+    carnival: "",         // e.g. "assets/videos/04_carnival_walk.mp4"
+    sangeet: "",          // e.g. "assets/videos/05_sangeet_dance.mp4"
+    lotusVarmala: "",     // e.g. "assets/videos/06_lotus_varmala.mp4"
+    pheraAgni: "",        // e.g. "assets/videos/07_phera_agni.mp4"
+    closingArch: ""       // e.g. "assets/videos/08_closing_lotus_arch.mp4"
+  },
+
   hashtags: "#SaranshWedsPoonam",
   timezone: "Asia/Kolkata"
 };

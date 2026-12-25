@@ -30,6 +30,19 @@
     const mapBtn = $("#venueMapBtn");
     if (mapBtn && C.venue?.mapUrl) mapBtn.href = C.venue.mapUrl;
 
+    // Auto-wire optional Google Flow (Veo) MP4 videos with zero 404 errors when blank
+    if (C.videos) {
+      Object.entries(C.videos).forEach(([key, src]) => {
+        if (!src) return;
+        const vid = $(`#vid-${key}`);
+        if (!vid) return;
+        vid.src = src;
+        vid.addEventListener("canplay", () => vid.classList.add("has-video"), { once: true });
+        vid.addEventListener("error", () => vid.classList.remove("has-video"), { once: true });
+        vid.play?.().catch(() => {});
+      });
+    }
+
     // Bind event chapters dynamically
     const ev = C.events || {};
     if (ev.mehandi) {
@@ -196,19 +209,24 @@
     pullRaf = requestAnimationFrame(tick);
   }
 
+  const jhoolaStage = $("#ganeshaJhoolaStage");
   function triggerOpening(fromDrag = false) {
     if (openingStarted) return;
     openingStarted = true;
     clearOpen();
     animatePullTo(96, fromDrag ? 200 : 480, () => {
       overlay.classList.add("untying");
+      jhoolaStage?.classList.add("show");
+      // Peacock doors part -> Ganesha swinging on peacock jhoola revealed!
       openTimers.push(setTimeout(() => doorStage.classList.add("open"), 120));
-      openTimers.push(setTimeout(() => organzaVeil.classList.add("rise"), 880));
+      // Hold the swinging Ganesha blessing briefly (like 0:05–0:11 of ref video), then lift organza veil into the portal!
+      openTimers.push(setTimeout(() => jhoolaStage?.classList.remove("show"), 2650));
+      openTimers.push(setTimeout(() => organzaVeil.classList.add("rise"), 2900));
       openTimers.push(setTimeout(() => {
         document.body.classList.remove("locked");
         document.body.classList.add("revealed");
-      }, 1450));
-      openTimers.push(setTimeout(() => overlay.classList.add("finished"), 2500));
+      }, 3400));
+      openTimers.push(setTimeout(() => overlay.classList.add("finished"), 4400));
     });
   }
 
@@ -219,6 +237,7 @@
     currentPull = 0;
     window.scrollTo({ top: 0, behavior: "instant" });
     overlay.classList.remove("finished", "untying");
+    jhoolaStage?.classList.remove("show");
     doorStage.classList.remove("open");
     organzaVeil.classList.remove("rise");
     if (pullCueEl) pullCueEl.style.opacity = "";

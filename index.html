@@ -21,7 +21,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="locked">
   <div class="desktop-backdrop" aria-hidden="true"></div>
@@ -48,8 +48,61 @@
     <section class="opening-overlay" id="openingOverlay" aria-label="Wedding Invitation Cover">
       <div class="organza-veil" id="organzaVeil" aria-hidden="true">
         <div class="organza-inner">
-          <img src="assets/curtain_organza.jpg?v=6" alt="" class="organza-img" />
+          <img src="assets/curtain_organza.jpg?v=8" alt="" class="organza-img" />
           <div class="organza-sheen"></div>
+        </div>
+      </div>
+
+      <!-- Swinging Peacock-Feather Ganesha Jhoola Interlude (shown as doors part; swaps to 01_doors_ganesha.mp4 when provided!) -->
+      <div class="ganesha-jhoola-stage" id="ganeshaJhoolaStage" aria-hidden="true">
+        <video class="chapter-video" id="vid-doorsGanesha" autoplay loop muted playsinline></video>
+        <div class="jhoola-burst"></div>
+        <div class="jhoola-pendulum" id="jhoolaPendulum">
+          <div class="jhoola-chain"></div>
+          <div class="jhoola-crown-orb"></div>
+          <div class="jhoola-ring">
+            <div class="jhoola-ring-inner">
+              <div class="jhoola-rope rope-l"></div>
+              <div class="jhoola-rope rope-r"></div>
+              <svg class="jhoola-ganesha-svg" viewBox="0 0 120 120" fill="none">
+                <defs>
+                  <linearGradient id="jGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fff0bd"/>
+                    <stop offset="50%" stop-color="#d4a74b"/>
+                    <stop offset="100%" stop-color="#8b621c"/>
+                  </linearGradient>
+                  <radialGradient id="jSkin" cx="42%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#ffe6d2"/>
+                    <stop offset="70%" stop-color="#efc1a0"/>
+                    <stop offset="100%" stop-color="#cb9472"/>
+                  </radialGradient>
+                </defs>
+                <!-- Cushion -->
+                <ellipse cx="60" cy="96" rx="34" ry="12" fill="#1b5e5a" stroke="url(#jGold)" stroke-width="1.6"/>
+                <rect x="26" y="84" width="68" height="12" rx="6" fill="#216e68" stroke="url(#jGold)" stroke-width="1.2"/>
+                <!-- Dhoti body -->
+                <path d="M36 90 C38 72, 46 66, 60 66 C74 66, 82 72, 84 90 Z" fill="url(#jGold)"/>
+                <!-- Ears -->
+                <ellipse cx="38" cy="48" rx="11" ry="13" fill="url(#jSkin)" stroke="#c28c68" stroke-width="1.2"/>
+                <ellipse cx="82" cy="48" rx="11" ry="13" fill="url(#jSkin)" stroke="#c28c68" stroke-width="1.2"/>
+                <!-- Head -->
+                <ellipse cx="60" cy="48" rx="16" ry="17" fill="url(#jSkin)" stroke="#c28c68" stroke-width="1"/>
+                <!-- Crown / Mukut -->
+                <path d="M45 36 L50 20 L60 12 L70 20 L75 36 Z" fill="url(#jGold)" stroke="#7c5416" stroke-width="1"/>
+                <circle cx="60" cy="24" r="3" fill="#26736c"/>
+                <!-- Tilak & eyes -->
+                <path d="M56 39 Q60 44 64 39" stroke="#b93e2c" stroke-width="1.4" fill="none"/>
+                <circle cx="53" cy="47" r="1.7" fill="#2a1c16"/>
+                <circle cx="67" cy="47" r="1.7" fill="#2a1c16"/>
+                <!-- Trunk curving right -->
+                <path d="M56 52 C56 64, 62 72, 70 68 C73 66, 73 62, 70 61" stroke="url(#jSkin)" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <path d="M56 52 C56 64, 62 72, 70 68 C73 66, 73 62, 70 61" stroke="#b98360" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                <!-- Blessing hand & modak -->
+                <circle cx="38" cy="70" r="4.5" fill="url(#jSkin)"/>
+                <circle cx="82" cy="70" r="5" fill="#f7ca5a" stroke="#9b6c18" stroke-width="0.9"/>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -228,7 +281,8 @@
          ============================================================ -->
     <section class="story-chapter mehandi-chapter" id="mehandi">
       <div class="chapter-bg parallax-bg" data-speed="0.16">
-        <img src="assets/hero_couple_mandap.jpg?v=6" alt="Saransh and Poonam overlooking the royal emerald garden mandap" class="chapter-img ken-burns-alt" />
+        <img src="assets/hero_couple_mandap.jpg?v=8" alt="Saransh and Poonam overlooking the royal emerald garden mandap" class="chapter-img ken-burns-alt" />
+        <video class="chapter-video" id="vid-mehandi" autoplay loop muted playsinline></video>
         <div class="shade-top-deep" aria-hidden="true"></div>
         <div class="shade-bottom-soft" aria-hidden="true"></div>
       </div>
@@ -254,7 +308,8 @@
          ============================================================ -->
     <section class="story-chapter haldi-chapter" id="haldi">
       <div class="chapter-bg parallax-bg" data-speed="0.15">
-        <img src="assets/haldi_vespa.jpg?v=6" alt="3D illustration of bride and groom riding marigold-decorated cream Vespa scooters" class="chapter-img ken-burns" />
+        <img src="assets/haldi_vespa.jpg?v=8" alt="3D illustration of bride and groom riding marigold-decorated cream Vespa scooters" class="chapter-img ken-burns" />
+        <video class="chapter-video" id="vid-haldi" autoplay loop muted playsinline></video>
         <div class="marigold-layer" id="marigoldLayer" aria-hidden="true"></div>
         <div class="shade-bottom-warm" aria-hidden="true"></div>
       </div>
@@ -278,6 +333,7 @@
     <section class="story-chapter sangeet-chapter" id="sangeet">
       <!-- Pure CSS/SVG Volumetric Concert Stage & Sweeping Spotlights -->
       <div class="sangeet-stage" aria-hidden="true">
+        <video class="chapter-video" id="vid-sangeet" autoplay loop muted playsinline></video>
         <div class="sangeet-stars"></div>
         <div class="spot-beam beam-1"></div>
         <div class="spot-beam beam-2"></div>
@@ -325,7 +381,8 @@
          ============================================================ -->
     <section class="story-chapter varmala-chapter" id="varmala">
       <div class="chapter-bg parallax-bg" data-speed="0.14">
-        <img src="assets/lotus_varmala.jpg?v=6" alt="3D bride and groom holding varmala inside a glowing blooming ivory lotus mandap on a mirror lake" class="chapter-img ken-burns-slow" />
+        <img src="assets/lotus_varmala.jpg?v=8" alt="3D bride and groom holding varmala inside a glowing blooming ivory lotus mandap on a mirror lake" class="chapter-img ken-burns-slow" />
+        <video class="chapter-video" id="vid-lotusVarmala" autoplay loop muted playsinline></video>
         <div class="shade-lotus-top" aria-hidden="true"></div>
         <div class="lotus-shimmer" aria-hidden="true"></div>
         <div class="ember-layer" id="emberLayer" aria-hidden="true"></div>
@@ -350,6 +407,7 @@
     <section class="story-chapter phera-chapter" id="pheras">
       <!-- Sunset mirror lake + bobbing glowing lotus lamps -->
       <div class="phera-lake-bg" aria-hidden="true">
+        <video class="chapter-video" id="vid-pheraAgni" autoplay loop muted playsinline></video>
         <div class="sunset-sun"></div>
         <div class="horizon-mist"></div>
         <div class="lake-surface"></div>
@@ -560,7 +618,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
 
-  <script src="config.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="config.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
