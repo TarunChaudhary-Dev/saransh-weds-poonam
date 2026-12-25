@@ -30,16 +30,24 @@
     const mapBtn = $("#venueMapBtn");
     if (mapBtn && C.venue?.mapUrl) mapBtn.href = C.venue.mapUrl;
 
-    // Auto-wire optional Google Flow (Veo) MP4 videos with zero 404 errors when blank
+    // Auto-wire Google Flow (Veo) silent looping MP4 videos (plays smoothly on mobile!)
     if (C.videos) {
       Object.entries(C.videos).forEach(([key, src]) => {
         if (!src) return;
         const vid = $(`#vid-${key}`);
         if (!vid) return;
+        vid.muted = true;
+        vid.defaultMuted = true;
+        vid.playsInline = true;
         vid.src = src;
-        vid.addEventListener("canplay", () => vid.classList.add("has-video"), { once: true });
+        const showVid = () => {
+          vid.classList.add("has-video");
+          vid.play?.().catch(() => {});
+        };
+        vid.addEventListener("loadeddata", showVid, { once: true });
+        vid.addEventListener("canplay", showVid, { once: true });
         vid.addEventListener("error", () => vid.classList.remove("has-video"), { once: true });
-        vid.play?.().catch(() => {});
+        vid.load();
       });
     }
 

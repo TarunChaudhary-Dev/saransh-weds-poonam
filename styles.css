@@ -813,12 +813,81 @@ body.revealed .chapter-rail {
 /* ============================================================
    CHAPTER 2: MEHANDI & GARDEN WELCOME
    ============================================================ */
-.mehandi-chapter { justify-content: flex-start; padding-top: max(46px, 7svh); }
+/* Keep overlay cleanly framed above video butterfly & lotus focal points */
+.chapter-video.has-video ~ .marigold-layer,
+.chapter-video.has-video ~ .ember-layer {
+  display: none;
+}
+
+.chapter-video.has-video {
+  z-index: 2;
+}
+
+.shade-top-deep,
+.shade-bottom-soft,
+.shade-bottom-warm,
+.shade-lotus-top,
+.lotus-shimmer {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.mehandi-chapter {
+  justify-content: space-between;
+  padding: max(24px, 3.5svh) 16px 24px;
+}
+
+.plaque-compact {
+  width: min(82%, 294px);
+  padding: 13px 18px 14px;
+  background: rgba(8, 28, 22, 0.56);
+}
+
+.plaque-compact .plaque-title {
+  font-size: 2.55rem;
+}
+
+.plaque-compact .plaque-date {
+  font-size: 0.68rem;
+  margin: 3px 0 2px;
+}
+
+.plaque-compact .plaque-venue {
+  font-size: 0.96rem;
+}
+
+.video-bottom-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.varmala-chapter {
+  justify-content: space-between;
+  padding: max(20px, 3svh) 18px 22px;
+}
+
+.varmala-chapter .varmala-title {
+  font-size: 2.8rem;
+}
+
+.varmala-chapter .varmala-quote {
+  font-size: 0.94rem;
+  margin-top: 2px;
+}
+
+.varmala-chapter .varmala-meta {
+  font-size: 0.62rem;
+  margin-top: 4px;
+}
 
 .shade-top-deep {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(6, 22, 17, 0.72) 0%, rgba(6, 22, 17, 0.25) 45%, transparent 70%);
+  background: linear-gradient(to bottom, rgba(6, 22, 17, 0.52) 0%, transparent 28%);
 }
 .shade-bottom-soft {
   position: absolute;
@@ -1121,10 +1190,6 @@ body.revealed .chapter-rail {
 /* ============================================================
    CHAPTER 5: VARMALA — VIRAL GLOWING FLOATING LOTUS
    ============================================================ */
-.varmala-chapter {
-  justify-content: space-between;
-  padding: max(54px, 8svh) 20px 30px;
-}
 .shade-lotus-top {
   position: absolute;
   inset: 0;
