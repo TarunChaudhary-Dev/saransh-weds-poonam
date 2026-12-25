@@ -3,53 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0e2b24" />
-  <title>Saransh &amp; Poonam — Wedding Invitation</title>
-  <meta name="description" content="Royal Wedding Invitation for Saransh & Poonam" />
+  <meta name="theme-color" content="#081b16" />
+  <title>Saransh &amp; Poonam — Royal 3D Wedding Invitation</title>
+  <meta name="description" content="Cinematic 3D Wedding Invitation for Saransh & Poonam" />
 
   <!-- Open Graph preview for WhatsApp / Instagram link sharing -->
   <meta property="og:title" content="Saransh & Poonam — Wedding Invitation" />
-  <meta property="og:description" content="Tap to pull the pearl and open the wedding invitation of Saransh & Poonam." />
+  <meta property="og:description" content="Step inside the royal 3D wedding celebration of Saransh & Poonam." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://tarunchaudhary-dev.github.io/saransh-weds-poonam/assets/hero_couple_mandap.jpg" />
+  <meta property="og:image" content="https://tarunchaudhary-dev.github.io/saransh-weds-poonam/assets/peacock_portal.jpg" />
 
-  <!-- Google Fonts matching vintage royal editorial invitation typography -->
+  <!-- Luxury editorial typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Noto+Serif+Devanagari:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Noto+Serif+Devanagari:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body class="locked">
-  <!-- Ambient desktop backdrop (hidden on mobile screens) -->
   <div class="desktop-backdrop" aria-hidden="true"></div>
 
-  <!-- Main Mobile Invitation Canvas -->
+  <!-- Main Mobile Story Canvas -->
   <main class="invite-shell" id="inviteShell">
 
-    <!-- Floating antique-gold dust & ivory petals overlay -->
-    <canvas id="petalsCanvas" class="petals-canvas" aria-hidden="true"></canvas>
+    <!-- Ambient chapter progress indicator rail (right edge) -->
+    <nav class="chapter-rail" id="chapterRail" aria-label="Story chapters">
+      <button type="button" class="rail-dot active" data-target="#portal" title="Welcome"></button>
+      <button type="button" class="rail-dot" data-target="#mehandi" title="Mehandi"></button>
+      <button type="button" class="rail-dot" data-target="#haldi" title="Haldi"></button>
+      <button type="button" class="rail-dot" data-target="#sangeet" title="Sangeet"></button>
+      <button type="button" class="rail-dot" data-target="#varmala" title="Varmala"></button>
+      <button type="button" class="rail-dot" data-target="#pheras" title="Phera"></button>
+      <button type="button" class="rail-dot" data-target="#save-the-date" title="Save the Date"></button>
+      <button type="button" class="rail-dot" data-target="#venue" title="Venue"></button>
+    </nav>
 
     <!-- ============================================================
-         STAGE 1: INTERACTIVE OPENING CURTAIN ("Pull the pearl")
-         1. Pull bow knot/pearl down -> antique gold ribbon bends into V
-         2. Double dark-emerald silk palace gates swing open in 3D
-         3. Gold-embroidered sheer emerald organza veil lifts upward
+         OPENING OVERLAY: Elastic Gold Ribbon Pull -> 3D Swinging
+         Emerald Peacock Gates -> Rising Gold-Zari Organza Veil
          ============================================================ -->
     <section class="opening-overlay" id="openingOverlay" aria-label="Wedding Invitation Cover">
-      <!-- Layer A: Sheer emerald gold-embroidered organza veil -->
       <div class="organza-veil" id="organzaVeil" aria-hidden="true">
         <div class="organza-inner">
-          <img src="assets/curtain_organza.jpg?v=5" alt="" class="organza-img" />
+          <img src="assets/curtain_organza.jpg?v=6" alt="" class="organza-img" />
           <div class="organza-sheen"></div>
-          <div class="organza-gold-hem"></div>
         </div>
       </div>
 
-      <!-- Layer B: Double dark-emerald silk 3D swinging palace gates -->
       <div class="door-stage" id="doorStage">
         <div class="door-panel door-left" id="doorLeft">
           <div class="door-art door-art-left"></div>
@@ -65,7 +68,6 @@
         </div>
       </div>
 
-      <!-- Layer C: Cover typography + Antique Gold Elastic Ribbon + Bow + Charm -->
       <div class="cover-chrome" id="coverChrome">
         <div class="cover-header" id="coverHeader">
           <div class="ganesha-mark" aria-hidden="true">
@@ -87,7 +89,7 @@
             </svg>
           </div>
           <p class="devanagari cover-blessing" data-bind="coverBlessing">शुभ विवाह</p>
-          <h1 class="cover-names">
+          <h1 class="cover-names gold-shimmer">
             <span class="name-serif" data-bind="bride.firstName">Saransh</span>
             <span class="name-amp">&amp;</span>
             <span class="name-script" data-bind="groom.firstName">Poonam</span>
@@ -99,7 +101,7 @@
           </p>
         </div>
 
-        <!-- Dynamic Elastic Antique Gold Satin Ribbon + Pearl Swags + Unified Bow & Pearl Knot -->
+        <!-- Elastic 24K Gold Satin Ribbon Rig -->
         <div class="ribbon-rig" id="ribbonRig">
           <svg class="satin-band-svg" id="satinBandSvg" viewBox="0 0 440 260" preserveAspectRatio="none" aria-hidden="true">
             <defs>
@@ -112,11 +114,11 @@
               </linearGradient>
               <linearGradient id="satinHiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="rgba(255,244,210,0.2)"/>
-                <stop offset="50%" stop-color="rgba(255,248,224,0.65)"/>
+                <stop offset="50%" stop-color="rgba(255,248,224,0.7)"/>
                 <stop offset="100%" stop-color="rgba(255,244,210,0.2)"/>
               </linearGradient>
               <filter id="ribbonShadow" x="-5%" y="-15%" width="110%" height="145%">
-                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#071914" flood-opacity="0.52"/>
+                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#05130f" flood-opacity="0.55"/>
               </filter>
             </defs>
             <g filter="url(#ribbonShadow)">
@@ -127,7 +129,6 @@
             </g>
           </svg>
 
-          <!-- Live drooping double pearl garlands left & right -->
           <svg class="pearl-swags" id="pearlSwags" viewBox="0 0 440 260" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <radialGradient id="pearlGrad" cx="35%" cy="30%" r="70%">
@@ -143,64 +144,19 @@
             <g id="pearlDotsGroup"></g>
           </svg>
 
-          <!-- Unified draggable knot assembly (BOW + PEARL CHARM pull down together!) -->
           <div class="knot-assembly" id="knotAssembly">
             <div class="bow-holder" id="bowHolder" aria-hidden="true">
-              <img src="assets/plum_satin_bow.png?v=5" alt="" class="bow-img" id="bowImg" />
-              <svg class="bow-svg-fallback" id="bowFallback" viewBox="0 0 260 150" aria-hidden="true">
-                <defs>
-                  <linearGradient id="bowLeftG" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#ecd18f"/>
-                    <stop offset="40%" stop-color="#b98f3a"/>
-                    <stop offset="80%" stop-color="#6e4e18"/>
-                    <stop offset="100%" stop-color="#c39a43"/>
-                  </linearGradient>
-                  <linearGradient id="bowRightG" x1="100%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#ecd18f"/>
-                    <stop offset="40%" stop-color="#b98f3a"/>
-                    <stop offset="80%" stop-color="#6e4e18"/>
-                    <stop offset="100%" stop-color="#c39a43"/>
-                  </linearGradient>
-                  <linearGradient id="knotG" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#f3dca0"/>
-                    <stop offset="45%" stop-color="#ad8330"/>
-                    <stop offset="100%" stop-color="#5d4012"/>
-                  </linearGradient>
-                </defs>
-                <path d="M122 68 C108 98, 92 124, 72 146 L94 134 L106 146 C116 122, 124 96, 128 72 Z" fill="url(#bowLeftG)"/>
-                <path d="M138 68 C152 98, 168 124, 188 146 L166 134 L154 146 C144 122, 136 96, 132 72 Z" fill="url(#bowRightG)"/>
-                <path d="M125 56 C96 14, 24 8, 22 48 C20 84, 92 84, 124 64 Z" fill="url(#bowLeftG)"/>
-                <path d="M135 56 C164 14, 236 8, 238 48 C240 84, 168 84, 136 64 Z" fill="url(#bowRightG)"/>
-                <rect x="114" y="42" width="32" height="32" rx="11" fill="url(#knotG)"/>
-              </svg>
+              <img src="assets/plum_satin_bow.png?v=6" alt="" class="bow-img" id="bowImg" />
             </div>
 
             <button
               type="button"
               class="pearl-charm-btn"
               id="pearlCharmBtn"
-              aria-label="Pull the bow knot or pearl downward to untie and open the royal gates"
+              aria-label="Pull the bow knot or pearl downward to untie and enter the royal celebration"
             >
               <span class="charm-cord" aria-hidden="true"></span>
-              <img src="assets/jhumka_pearl_charm.png?v=5" alt="" class="charm-img" id="charmImg" />
-              <svg class="charm-svg-fallback" id="charmFallback" viewBox="0 0 64 92" aria-hidden="true">
-                <defs>
-                  <linearGradient id="goldG" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#f7e4b6"/>
-                    <stop offset="50%" stop-color="#c99c4e"/>
-                    <stop offset="100%" stop-color="#7c5620"/>
-                  </linearGradient>
-                  <radialGradient id="dropPearl" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="65%" stop-color="#efe0c2"/>
-                    <stop offset="100%" stop-color="#b4925e"/>
-                  </radialGradient>
-                </defs>
-                <circle cx="32" cy="8" r="5" fill="none" stroke="url(#goldG)" stroke-width="2"/>
-                <path d="M26 14 L38 14 L34 22 L30 22 Z" fill="url(#goldG)"/>
-                <path d="M16 40 C16 24, 48 24, 48 40 Z" fill="url(#goldG)"/>
-                <circle cx="32" cy="68" r="4" fill="url(#dropPearl)"/>
-              </svg>
+              <img src="assets/jhumka_pearl_charm.png?v=6" alt="" class="charm-img" id="charmImg" />
               <span class="charm-glow" aria-hidden="true"></span>
             </button>
           </div>
@@ -218,153 +174,273 @@
     </section>
 
     <!-- ============================================================
-         STAGE 2: HERO COUPLE & VINTAGE ROYAL EMERALD MANDAP
+         CHAPTER 1: 3D PEACOCK-FEATHER OVAL MIRROR PORTAL
          ============================================================ -->
-    <section class="hero-section" id="hero">
-      <div class="hero-bg-wrap">
-        <img src="assets/hero_couple_mandap.jpg?v=5" alt="Saransh and Poonam overlooking a royal candlelit emerald garden mandap" class="hero-img" id="heroImg" />
-        <div class="hero-sky-veil" aria-hidden="true"></div>
+    <section class="story-chapter portal-chapter" id="portal">
+      <div class="chapter-bg parallax-bg" data-speed="0.14">
+        <img src="assets/peacock_portal.jpg?v=6" alt="3D ornate emerald peacock-feather oval mirror portal with glowing diyas" class="chapter-img ken-burns" />
+        <div class="portal-vignette" aria-hidden="true"></div>
       </div>
 
-      <div class="hero-content" id="heroContent">
-        <div class="ganesha-mark hero-reveal" style="--d:0s" aria-hidden="true">
-          <svg viewBox="0 0 80 76" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M29 18c2-7 8-10 11-10s9 3 11 10"/>
-            <path d="M35 12c2-3 8-3 10 0"/>
-            <circle cx="40" cy="18" r="1.4" fill="currentColor" stroke="none"/>
-            <path d="M25 28c-6-4-12 0-12 7s5 12 10 11c2-.4 3-1.6 3-3"/>
-            <path d="M55 28c6-4 12 0 12 7s-5 12-10 11c-2-.4-3-1.6-3-3"/>
-            <path d="M26 26c1-5 7-8 14-8s13 3 14 8"/>
-            <path d="M32 30c-1 6 1 11 4 14 3 3 5 7 3 12-1.5 3.6-5.5 5-8 2.5"/>
-            <path d="M48 30c1 6-1 11-3 14-2 3-1.5 8 1 12 2 3 0 6-3 7"/>
-            <circle cx="34" cy="29" r="1.1" fill="currentColor" stroke="none"/>
-            <circle cx="46" cy="29" r="1.1" fill="currentColor" stroke="none"/>
-            <path d="M36 22h8M38 25h4"/>
-            <path d="M26 49c3 6 9 10 14 10s11-4 14-10"/>
-            <path d="M29 63c3-2 7-2 11 0 4-2 8-2 11 0"/>
-            <circle cx="40" cy="67" r="1.6"/>
-          </svg>
-        </div>
-        <p class="devanagari hero-blessing hero-reveal" style="--d:0.18s" data-bind="heroBlessing">॥ श्री गणेशाय नमः ॥</p>
-        <h2 class="hero-names hero-reveal" style="--d:0.38s">
-          <span class="hero-first" data-bind="bride.firstName">Saransh</span>
-          <span class="hero-amp">&amp;</span>
-          <span class="hero-second" data-bind="groom.firstName">Poonam</span>
+      <!-- Subtle flickering glow halos right over the terracotta diyas -->
+      <span class="diya-glow diya-1" aria-hidden="true"></span>
+      <span class="diya-glow diya-2" aria-hidden="true"></span>
+      <span class="diya-glow diya-3" aria-hidden="true"></span>
+      <span class="diya-glow diya-4" aria-hidden="true"></span>
+
+      <!-- Centered text nestled smoothly INSIDE the sculpted oval mirror -->
+      <div class="mirror-content reveal-pop">
+        <p class="portal-top" data-bind="portalTopLine">Together</p>
+        <p class="portal-sub" data-bind="portalSubLine">With Their Families</p>
+        <div class="mirror-rule" aria-hidden="true"></div>
+        <h2 class="mirror-names">
+          <span class="m-name" data-bind="bride.firstName">Saransh</span>
+          <span class="m-amp">&amp;</span>
+          <span class="m-name" data-bind="groom.firstName">Poonam</span>
         </h2>
-        <div class="hero-flourish hero-reveal" style="--d:0.52s" aria-hidden="true"></div>
-        <p class="hero-meta hero-reveal" style="--d:0.65s">
+        <div class="mirror-rule" aria-hidden="true"></div>
+        <p class="mirror-date">
           <span data-bind="weddingDateDisplay">14 April 2030</span>
           <span class="meta-dot">•</span>
           <span data-bind="city">Mussoorie</span>
         </p>
       </div>
 
-      <button type="button" class="hero-scroll-pill hero-reveal" style="--d:0.95s" id="toInvitationBtn">
-        <span>Our invitation</span>
-        <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 2l6 6 6-6"/>
-        </svg>
+      <!-- Live Countdown Clock (Mera Tadka!) -->
+      <div class="countdown-dock" id="countdownDock" aria-label="Countdown to the wedding">
+        <div class="cd-box"><span id="cdDays">000</span><small>Days</small></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-box"><span id="cdHours">00</span><small>Hrs</small></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-box"><span id="cdMins">00</span><small>Min</small></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-box"><span id="cdSecs">00</span><small>Sec</small></div>
+      </div>
+
+      <button type="button" class="chapter-scroll-pill" data-scroll="#mehandi">
+        <span>Explore the Story</span>
+        <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 2l6 6 6-6"/></svg>
       </button>
     </section>
 
     <!-- ============================================================
-         STAGE 3: OUR INVITATION (3D Bifold Heritage Folio Card)
+         CHAPTER 2: MEHANDI & GARDEN WELCOME
          ============================================================ -->
-    <section class="section invitation-section" id="invitation">
-      <div class="section-heading reveal-up">
-        <span class="head-serif">Our</span>
-        <span class="head-script">invitation</span>
+    <section class="story-chapter mehandi-chapter" id="mehandi">
+      <div class="chapter-bg parallax-bg" data-speed="0.16">
+        <img src="assets/hero_couple_mandap.jpg?v=6" alt="Saransh and Poonam overlooking the royal emerald garden mandap" class="chapter-img ken-burns-alt" />
+        <div class="shade-top-deep" aria-hidden="true"></div>
+        <div class="shade-bottom-soft" aria-hidden="true"></div>
       </div>
 
-      <div class="folio-stage reveal-up" id="folioStage">
-        <div class="folio-book" id="folioBook" role="button" tabindex="0" aria-label="Tap to open or close the wedding invitation card">
-          <!-- Inside Aged Ivory Parchment Page -->
-          <div class="folio-inside">
-            <img src="assets/parchment_floral_card.jpg?v=5" alt="" class="parchment-bg" onerror="this.style.display='none'" />
-            <div class="rose-frame">
-              <div class="rose-frame-inner">
-                <p class="inv-salutation" data-bind="invitationSalutation">Dear family and friends,</p>
-                <p class="inv-body" data-bind="invitationMessage">
-                  Come spend a royal weekend in the hills with us. We'd love your blessings as we take our seven steps together.
-                </p>
+      <div class="ornate-plaque plaque-emerald reveal-up">
+        <div class="plaque-corner tl"></div><div class="plaque-corner tr"></div>
+        <div class="plaque-corner bl"></div><div class="plaque-corner br"></div>
+        <span class="plaque-eyebrow">Chapter I · Garden Welcome</span>
+        <h3 class="plaque-title gold-shimmer" id="ev-mehandi-title">Mehandi</h3>
+        <p class="plaque-date" id="ev-mehandi-date">13 April 2030 · 12:00 PM Onwards</p>
+        <p class="plaque-venue" id="ev-mehandi-venue">The Wisteria Lawn</p>
+        <p class="plaque-desc" id="ev-mehandi-desc">Sunlit emerald lawns, bridal henna, fresh jasmine garlands &amp; live folk melodies.</p>
+        <button type="button" class="glass-cal-btn" data-ev-cal="mehandi">+ Save to Calendar</button>
+      </div>
 
-                <div class="inv-divider" aria-hidden="true">
-                  <span></span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 1l2.2 5.8L17 9l-5.8 2.2L9 17l-2.2-5.8L1 9l5.8-2.2z"/></svg><span></span>
-                </div>
+      <div class="chapter-footer-tag">
+        <span class="chapter-index">01 / 05</span>
+      </div>
+    </section>
 
-                <div class="inv-couple-grid">
-                  <div class="inv-person">
-                    <div class="inv-name" data-bind="bride.firstName">Saransh</div>
-                    <div class="inv-surname" data-bind="bride.lastName"></div>
-                    <div class="inv-rel" data-bind="bride.relation"></div>
-                    <div class="inv-parents">
-                      <span data-bind="bride.parentsLine1"></span><br/>
-                      <span data-bind="bride.parentsLine2"></span>
-                    </div>
-                  </div>
-                  <div class="inv-amp-col">&amp;</div>
-                  <div class="inv-person">
-                    <div class="inv-name" data-bind="groom.firstName">Poonam</div>
-                    <div class="inv-surname" data-bind="groom.lastName"></div>
-                    <div class="inv-rel" data-bind="groom.relation"></div>
-                    <div class="inv-parents">
-                      <span data-bind="groom.parentsLine1"></span><br/>
-                      <span data-bind="groom.parentsLine2"></span>
-                    </div>
-                  </div>
-                </div>
+    <!-- ============================================================
+         CHAPTER 3: HALDI — VIRAL 3D VESPA MARIGOLD PARADE
+         ============================================================ -->
+    <section class="story-chapter haldi-chapter" id="haldi">
+      <div class="chapter-bg parallax-bg" data-speed="0.15">
+        <img src="assets/haldi_vespa.jpg?v=6" alt="3D illustration of bride and groom riding marigold-decorated cream Vespa scooters" class="chapter-img ken-burns" />
+        <div class="marigold-layer" id="marigoldLayer" aria-hidden="true"></div>
+        <div class="shade-bottom-warm" aria-hidden="true"></div>
+      </div>
 
-                <div class="inv-divider" aria-hidden="true">
-                  <span></span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 1l2.2 5.8L17 9l-5.8 2.2L9 17l-2.2-5.8L1 9l5.8-2.2z"/></svg><span></span>
-                </div>
+      <div class="ornate-plaque plaque-marigold reveal-up">
+        <span class="plaque-flourish-top" aria-hidden="true">✦</span>
+        <h3 class="plaque-title-sun" id="ev-haldi-title">Haldi</h3>
+        <p class="plaque-date-sun" id="ev-haldi-date">14 April 2030 · 9:30 AM Onwards</p>
+        <p class="plaque-venue-sun" id="ev-haldi-venue">The Courtyard Gardens</p>
+      </div>
 
-                <p class="inv-closing" data-bind="closingLine">With love,</p>
-                <p class="inv-signature" data-bind="closingSignature">Both our families</p>
-              </div>
-            </div>
-          </div>
+      <div class="haldi-bottom-bar reveal-up">
+        <span class="chapter-pill-light" id="ev-haldi-desc">Marigold showers, Vespa entry &amp; sunlit blessings</span>
+        <button type="button" class="glass-cal-btn dark-ink" data-ev-cal="haldi">+ Save to Calendar</button>
+      </div>
+    </section>
 
-          <!-- Front Swinging Cover (dark emerald silk & antique gold Ganesha seal) -->
-          <div class="folio-cover" id="folioCover">
-            <div class="folio-cover-front">
-              <div class="folio-silk-art"></div>
-              <div class="folio-edge-trim"></div>
-              <div class="folio-ganesha-seal" aria-hidden="true">
-                <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 17c1.6-5 6-7 8-7s6.4 2 8 7"/>
-                  <path d="M18 25c-4.5-3-9 0-9 5.5s4 9 7.5 8.5c1.5-.3 2.5-1.2 2.5-2.5"/>
-                  <path d="M42 25c4.5-3 9 0 9 5.5s-4 9-7.5 8.5c-1.5-.3-2.5-1.2-2.5-2.5"/>
-                  <path d="M24 26c-.8 4.8.6 8.5 3 11 2.4 2.4 4 5.5 2.5 9.5-1.2 2.8-4.5 3.6-6.2 1.8"/>
-                  <path d="M36 26c.8 4.8-.8 8.5-2.3 11-1.5 2.4-1.2 6.2.8 9.2 1.5 2.4 0 4.8-2.2 5.4"/>
-                  <circle cx="25.5" cy="25" r="1" fill="currentColor" stroke="none"/>
-                  <circle cx="34.5" cy="25" r="1" fill="currentColor" stroke="none"/>
-                  <path d="M20 40c2.2 4.5 6.4 7.5 10 7.5s7.8-3 10-7.5"/>
-                </svg>
-              </div>
-              <span class="folio-tap-hint">Tap to open</span>
-            </div>
-            <div class="folio-cover-back" aria-hidden="true"></div>
-          </div>
+    <!-- ============================================================
+         CHAPTER 4: SANGEET NIGHT — CINEMATIC SPOTLIGHT STAGE
+         ============================================================ -->
+    <section class="story-chapter sangeet-chapter" id="sangeet">
+      <!-- Pure CSS/SVG Volumetric Concert Stage & Sweeping Spotlights -->
+      <div class="sangeet-stage" aria-hidden="true">
+        <div class="sangeet-stars"></div>
+        <div class="spot-beam beam-1"></div>
+        <div class="spot-beam beam-2"></div>
+        <div class="spot-beam beam-3"></div>
+        <div class="stage-chandelier">
+          <svg viewBox="0 0 260 110" fill="none" stroke="rgba(236,204,132,0.52)" stroke-width="1">
+            <line x1="130" y1="0" x2="130" y2="26"/>
+            <path d="M55 26 Q130 92 205 26"/>
+            <path d="M80 26 Q130 74 180 26"/>
+            <path d="M105 26 Q130 56 155 26"/>
+            <circle cx="55" cy="28" r="2.2" fill="#f6dda0"/>
+            <circle cx="80" cy="40" r="2" fill="#f6dda0"/>
+            <circle cx="105" cy="50" r="2.2" fill="#f6dda0"/>
+            <circle cx="130" cy="58" r="3" fill="#fff0c8"/>
+            <circle cx="155" cy="50" r="2.2" fill="#f6dda0"/>
+            <circle cx="180" cy="40" r="2" fill="#f6dda0"/>
+            <circle cx="205" cy="28" r="2.2" fill="#f6dda0"/>
+          </svg>
+        </div>
+        <div class="stage-floor"></div>
+        <div class="confetti-layer" id="confettiLayer"></div>
+      </div>
+
+      <!-- Scalloped Black & Gold Marquee Plaque (inspired by DaDNy52hsUR!) -->
+      <div class="sangeet-marquee reveal-pop">
+        <div class="marquee-inner">
+          <span class="marquee-eyebrow">An Evening of Rhythm &amp; Sparkle</span>
+          <h3 class="marquee-title gold-shimmer" id="ev-sangeet-title">Sangeet</h3>
+          <div class="marquee-divider" aria-hidden="true"><span></span>✦<span></span></div>
+          <p class="marquee-date" id="ev-sangeet-date">13 April 2030</p>
+          <p class="marquee-time" id="ev-sangeet-time">7:30 PM Onwards</p>
+          <p class="marquee-venue" id="ev-sangeet-venue">The Glasshouse Terrace</p>
+          <p class="marquee-desc" id="ev-sangeet-desc">Glamorous performances, champagne toasts &amp; dancing under golden spotlights.</p>
+          <button type="button" class="glass-cal-btn" data-ev-cal="sangeet">+ Save to Calendar</button>
+        </div>
+      </div>
+
+      <div class="chapter-footer-tag">
+        <span class="chapter-index">03 / 05</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 5: VARMALA — VIRAL GLOWING FLOATING LOTUS MANDAP
+         ============================================================ -->
+    <section class="story-chapter varmala-chapter" id="varmala">
+      <div class="chapter-bg parallax-bg" data-speed="0.14">
+        <img src="assets/lotus_varmala.jpg?v=6" alt="3D bride and groom holding varmala inside a glowing blooming ivory lotus mandap on a mirror lake" class="chapter-img ken-burns-slow" />
+        <div class="shade-lotus-top" aria-hidden="true"></div>
+        <div class="lotus-shimmer" aria-hidden="true"></div>
+        <div class="ember-layer" id="emberLayer" aria-hidden="true"></div>
+      </div>
+
+      <div class="varmala-sky-copy reveal-up">
+        <span class="plaque-eyebrow">The Sacred Garland Exchange</span>
+        <h3 class="varmala-title gold-shimmer" id="ev-varmala-title">Varmala</h3>
+        <p class="varmala-quote">“Two souls, one luminous promise.”</p>
+        <p class="varmala-meta" id="ev-varmala-date">14 April 2030 · 5:30 PM Muhurat</p>
+      </div>
+
+      <div class="varmala-bottom-bar reveal-up">
+        <span class="chapter-pill-dark" id="ev-varmala-venue">The Mirror Pool Pavilion</span>
+        <button type="button" class="glass-cal-btn" data-ev-cal="varmala">+ Save to Calendar</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 6: PHERA — SUNSET LAKE + LIVE-DRAWN MUGHAL ARCH
+         ============================================================ -->
+    <section class="story-chapter phera-chapter" id="pheras">
+      <!-- Sunset mirror lake + bobbing glowing lotus lamps -->
+      <div class="phera-lake-bg" aria-hidden="true">
+        <div class="sunset-sun"></div>
+        <div class="horizon-mist"></div>
+        <div class="lake-surface"></div>
+        <!-- Delicate crisp glowing 8-petal floating lotus diyas -->
+        <svg class="floating-lotus-lamp lamp-a" viewBox="0 0 80 42" fill="none"><ellipse cx="40" cy="28" rx="36" ry="12" fill="rgba(255,204,96,0.22)"/><path d="M40 10C34 18 33 26 40 30C47 26 46 18 40 10Z" fill="#fff6d4"/><path d="M40 30C28 28 18 22 14 14C24 14 33 20 40 30Z" fill="#fae29e" fill-opacity="0.88"/><path d="M40 30C52 28 62 22 66 14C56 14 47 20 40 30Z" fill="#fae29e" fill-opacity="0.88"/><path d="M40 32C24 34 12 31 6 24C18 21 30 24 40 32Z" fill="#f3c563" fill-opacity="0.72"/><path d="M40 32C56 34 68 31 74 24C62 21 50 24 40 32Z" fill="#f3c563" fill-opacity="0.72"/><circle cx="40" cy="20" r="3.5" fill="#fffdf0"/></svg>
+        <svg class="floating-lotus-lamp lamp-b" viewBox="0 0 80 42" fill="none"><ellipse cx="40" cy="28" rx="36" ry="12" fill="rgba(255,204,96,0.26)"/><path d="M40 10C34 18 33 26 40 30C47 26 46 18 40 10Z" fill="#fff6d4"/><path d="M40 30C28 28 18 22 14 14C24 14 33 20 40 30Z" fill="#fae29e" fill-opacity="0.9"/><path d="M40 30C52 28 62 22 66 14C56 14 47 20 40 30Z" fill="#fae29e" fill-opacity="0.9"/><path d="M40 32C24 34 12 31 6 24C18 21 30 24 40 32Z" fill="#f3c563" fill-opacity="0.75"/><path d="M40 32C56 34 68 31 74 24C62 21 50 24 40 32Z" fill="#f3c563" fill-opacity="0.75"/><circle cx="40" cy="20" r="3.8" fill="#fffdf0"/></svg>
+        <svg class="floating-lotus-lamp lamp-c" viewBox="0 0 80 42" fill="none"><ellipse cx="40" cy="28" rx="36" ry="12" fill="rgba(255,204,96,0.22)"/><path d="M40 10C34 18 33 26 40 30C47 26 46 18 40 10Z" fill="#fff6d4"/><path d="M40 30C28 28 18 22 14 14C24 14 33 20 40 30Z" fill="#fae29e" fill-opacity="0.88"/><path d="M40 30C52 28 62 22 66 14C56 14 47 20 40 30Z" fill="#fae29e" fill-opacity="0.88"/><path d="M40 32C24 34 12 31 6 24C18 21 30 24 40 32Z" fill="#f3c563" fill-opacity="0.72"/><path d="M40 32C56 34 68 31 74 24C62 21 50 24 40 32Z" fill="#f3c563" fill-opacity="0.72"/><circle cx="40" cy="20" r="3.4" fill="#fffdf0"/></svg>
+        <svg class="floating-lotus-lamp lamp-d" viewBox="0 0 80 42" fill="none"><ellipse cx="40" cy="28" rx="36" ry="12" fill="rgba(255,204,96,0.18)"/><path d="M40 10C34 18 33 26 40 30C47 26 46 18 40 10Z" fill="#fff6d4"/><path d="M40 30C28 28 18 22 14 14C24 14 33 20 40 30Z" fill="#fae29e" fill-opacity="0.82"/><path d="M40 30C52 28 62 22 66 14C56 14 47 20 40 30Z" fill="#fae29e" fill-opacity="0.82"/><circle cx="40" cy="20" r="3" fill="#fffdf0"/></svg>
+        <svg class="floating-lotus-lamp lamp-e" viewBox="0 0 80 42" fill="none"><ellipse cx="40" cy="28" rx="36" ry="12" fill="rgba(255,204,96,0.18)"/><path d="M40 10C34 18 33 26 40 30C47 26 46 18 40 10Z" fill="#fff6d4"/><path d="M40 30C28 28 18 22 14 14C24 14 33 20 40 30Z" fill="#fae29e" fill-opacity="0.82"/><path d="M40 30C52 28 62 22 66 14C56 14 47 20 40 30Z" fill="#fae29e" fill-opacity="0.82"/><circle cx="40" cy="20" r="3" fill="#fffdf0"/></svg>
+      </div>
+
+      <!-- Double-outlined glowing antique-gold Mughal Mehraab Arch (draws itself on scroll!) -->
+      <div class="mughal-arch-wrap" id="mughalArchWrap">
+        <svg class="mughal-arch-svg" viewBox="0 0 360 540" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="archGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3c9"/>
+              <stop offset="45%" stop-color="#e2bd6c"/>
+              <stop offset="100%" stop-color="#b88835"/>
+            </linearGradient>
+            <filter id="archGlow" x="-15%" y="-10%" width="130%" height="120%">
+              <feGaussianBlur stdDeviation="3.5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Outer scalloped Mughal arch -->
+          <path
+            class="arch-stroke arch-outer"
+            d="M180,22 C164,62 128,84 102,102 C68,125 38,162 38,214 L38,496 L322,496 L322,214 C322,162 292,125 258,102 C232,84 196,62 180,22 Z"
+            stroke="url(#archGold)" stroke-width="2.4" filter="url(#archGlow)"
+          />
+          <!-- Inner delicate contour -->
+          <path
+            class="arch-stroke arch-inner"
+            d="M180,44 C166,78 134,98 112,114 C82,135 54,168 54,216 L54,480 L306,480 L306,216 C306,168 278,135 248,114 C226,98 194,78 180,44 Z"
+            stroke="rgba(255,235,180,0.82)" stroke-width="1.2"
+          />
+        </svg>
+
+        <div class="phera-content reveal-up">
+          <h3 class="phera-title" id="ev-phera-title">Phera</h3>
+          <p class="phera-desc" id="ev-phera-desc">
+            Join us as we take the seven sacred vows of love, trust, and companionship.
+          </p>
+          <div class="phera-divider" aria-hidden="true"></div>
+          <p class="phera-date-big" id="ev-phera-date">14 April 2030</p>
+          <p class="phera-time" id="ev-phera-time">7:30 PM Onwards</p>
+          <p class="phera-venue" id="ev-phera-venue">The Royal Garden Mandap</p>
+          <p class="phera-closing" id="ev-phera-closing">Your presence and blessings will make our evening truly unforgettable.</p>
+          <button type="button" class="glass-cal-btn phera-btn" data-ev-cal="phera">+ Save to Calendar</button>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         STAGE 4: SAVE THE DATE (Arched Parchment Calendar + Gold Heart)
+         CHAPTER 7: INVITATION NOTE & SAVE THE DATE CALENDAR
          ============================================================ -->
-    <section class="section savedate-section" id="save-the-date">
-      <div class="peacock-peek-strip" aria-hidden="true"></div>
+    <section class="story-block savedate-section" id="save-the-date">
+      <div class="emerald-divider-strip" aria-hidden="true"></div>
 
-      <div class="section-heading reveal-up">
+      <!-- Compact Heirloom Blessing Note -->
+      <div class="blessing-parchment reveal-up">
+        <img src="assets/parchment_floral_card.jpg?v=6" alt="" class="parchment-bg" onerror="this.style.display='none'" />
+        <div class="blessing-inner">
+          <p class="inv-salutation" data-bind="invitationSalutation">Dear family and friends,</p>
+          <p class="inv-body" data-bind="invitationMessage">
+            Your love deserves more than just an invitation — come celebrate a royal weekend with us as we take our seven sacred steps together.
+          </p>
+          <div class="inv-couple-row">
+            <div>
+              <div class="inv-name" data-bind="bride.firstName">Saransh</div>
+              <div class="inv-parents"><span data-bind="bride.parentsLine1">The Groom's</span> <span data-bind="bride.parentsLine2">Family</span></div>
+            </div>
+            <span class="inv-amp">&amp;</span>
+            <div>
+              <div class="inv-name" data-bind="groom.firstName">Poonam</div>
+              <div class="inv-parents"><span data-bind="groom.parentsLine1">The Bride's</span> <span data-bind="groom.parentsLine2">Family</span></div>
+            </div>
+          </div>
+          <p class="inv-sig" data-bind="closingSignature">Both our families</p>
+        </div>
+      </div>
+
+      <div class="block-heading reveal-up">
         <span class="head-serif">Save the</span>
         <span class="head-script">date</span>
       </div>
 
       <div class="calendar-arch-wrap reveal-up" id="calendarWrap">
         <div class="monogram-wax-seal" aria-hidden="true">
-          <div class="seal-rim">
-            <span data-bind="monogram">S &amp; P</span>
-          </div>
+          <div class="seal-rim"><span data-bind="monogram">S &amp; P</span></div>
         </div>
 
         <div class="calendar-arch-card">
@@ -373,24 +449,18 @@
               <span class="cal-month" id="calMonthName">April</span>
               <span class="cal-year" id="calYear">2030</span>
             </div>
-
             <div class="cal-weekdays" aria-hidden="true">
               <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
             </div>
-
             <div class="cal-grid-wrap">
               <div class="cal-grid" id="calGrid" role="grid" aria-label="Wedding month calendar"></div>
               <svg class="heart-marker" id="heartMarker" viewBox="0 0 40 36" fill="none" aria-hidden="true">
                 <path
                   d="M20 33.2C18.8 32.1 4.2 21.8 3.2 12.1C2.5 5.4 7.7 1.8 13.1 2.7C16.7 3.3 19.1 5.8 20 8.5C20.9 5.8 23.3 3.3 26.9 2.7C32.3 1.8 37.5 5.4 36.8 12.1C35.8 21.8 21.2 32.1 20 33.2Z"
-                  stroke="#9c752b"
-                  stroke-width="2.1"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  stroke="#9c752b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"
                 />
               </svg>
             </div>
-
             <p class="cal-selected-day" id="calSelectedDay" data-bind="weddingDayLabel">Sunday 14 April</p>
           </div>
         </div>
@@ -403,56 +473,17 @@
     </section>
 
     <!-- ============================================================
-         STAGE 5: THE CELEBRATIONS (Heritage Crest + Timeline)
+         CHAPTER 8: THE VENUE & FINALE
          ============================================================ -->
-    <section class="section celebrations-section" id="celebrations">
-      <div class="section-heading reveal-up">
-        <span class="head-serif">The</span>
-        <span class="head-script">celebrations</span>
-      </div>
-
-      <div class="crest-hanging reveal-up" aria-hidden="true">
-        <div class="crest-ribbon"></div>
-        <div class="crest-seal">
-          <div class="crest-seal-inner">
-            <span class="crest-om">शुभ</span>
-          </div>
-        </div>
-        <div class="crest-tassel">
-          <span class="tassel-bead"></span>
-          <span class="tassel-cap"></span>
-          <span class="tassel-threads"><i></i><i></i><i></i><i></i><i></i></span>
-        </div>
-      </div>
-
-      <!-- Fluttering antique gold & emerald butterfly -->
-      <svg class="butterfly-accent" viewBox="0 0 42 36" fill="none" aria-hidden="true">
-        <path d="M21 18 C14 4, 2 5, 4 17 C5 24, 15 24, 21 18 Z" fill="#d9b66b" fill-opacity="0.72" stroke="#f0d8a0" stroke-width="0.9"/>
-        <path d="M21 18 C28 4, 40 5, 38 17 C37 24, 27 24, 21 18 Z" fill="#2c6958" fill-opacity="0.78" stroke="#f0d8a0" stroke-width="0.9"/>
-        <path d="M21 19 C15 21, 9 28, 12 32 C15 35, 20 29, 21 19 Z" fill="#c79e4a" fill-opacity="0.78" stroke="#f0d8a0" stroke-width="0.8"/>
-        <path d="M21 19 C27 21, 33 28, 30 32 C27 35, 22 29, 21 19 Z" fill="#1e4e41" fill-opacity="0.82" stroke="#f0d8a0" stroke-width="0.8"/>
-        <path d="M21 12v14" stroke="#f0d8a0" stroke-width="1.2" stroke-linecap="round"/>
-      </svg>
-
-      <p class="section-lead reveal-up" data-bind="celebrationsIntro">
-        Two days of heritage, blessings &amp; timeless celebration in the misty hills.
-      </p>
-
-      <div class="events-timeline" id="eventsTimeline"></div>
-    </section>
-
-    <!-- ============================================================
-         STAGE 6: THE VENUE
-         ============================================================ -->
-    <section class="section venue-section" id="venue">
-      <div class="section-heading reveal-up">
+    <section class="story-block venue-section" id="venue">
+      <div class="block-heading reveal-up">
         <span class="head-serif">The</span>
         <span class="head-script">venue</span>
       </div>
 
       <div class="venue-card reveal-up">
         <div class="venue-img-wrap">
-          <img src="assets/venue_mussoorie.jpg?v=5" alt="Vintage heritage palace wedding venue illustration" class="venue-img" id="venueImg" />
+          <img src="assets/venue_mussoorie.jpg?v=6" alt="Vintage heritage palace wedding venue illustration" class="venue-img" />
         </div>
         <div class="venue-body">
           <h3 class="venue-name" data-bind="venue.name">The Savoy Heritage Estate</h3>
@@ -484,57 +515,52 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         FOOTER
-         ============================================================ -->
     <footer class="invite-footer">
       <div class="footer-monogram" data-bind="monogram">S &amp; P</div>
-      <p class="footer-names">
+      <p class="footer-names gold-shimmer">
         <span data-bind="bride.firstName">Saransh</span> &amp; <span data-bind="groom.firstName">Poonam</span>
       </p>
-      <p class="footer-meta">
-        <span data-bind="weddingDateDisplay">14 April 2030</span> • <span data-bind="city">Mussoorie</span>
-      </p>
+      <p class="footer-meta"><span data-bind="weddingDateDisplay">14 April 2030</span> • <span data-bind="city">Mussoorie</span></p>
       <p class="footer-tag" data-bind="hashtags">#SaranshWedsPoonam</p>
-      <button type="button" class="underline-action footer-replay" id="footerReplayBtn">Replay opening curtain</button>
+      <button type="button" class="underline-action footer-replay" id="footerReplayBtn">Replay opening gates</button>
     </footer>
 
-    <!-- Floating Replay / Menu button ONLY (Audio completely removed per client request) -->
+    <!-- Floating Replay / Menu Button ONLY (Zero Audio!) -->
     <button type="button" class="fab-btn fab-right" id="rightFabBtn" aria-label="Replay opening animation">
       <svg class="icon-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-        <path d="M3 3v5h5"/>
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
       </svg>
       <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-        <line x1="5" y1="8" x2="19" y2="8"/>
-        <line x1="5" y1="12" x2="19" y2="12"/>
-        <line x1="5" y1="16" x2="19" y2="16"/>
+        <line x1="5" y1="8" x2="19" y2="8"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="16" x2="19" y2="16"/>
       </svg>
     </button>
 
-    <!-- Slide-over Navigation Drawer -->
+    <!-- Slide-over Chapter Drawer -->
     <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-    <nav class="nav-drawer" id="navDrawer" aria-label="Invitation sections" aria-hidden="true">
+    <nav class="nav-drawer" id="navDrawer" aria-label="Invitation chapters" aria-hidden="true">
       <div class="drawer-head">
         <span class="drawer-mono" data-bind="monogram">S &amp; P</span>
         <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">×</button>
       </div>
       <ul class="drawer-links">
-        <li><a href="#hero" data-nav>Welcome</a></li>
-        <li><a href="#invitation" data-nav>Our invitation</a></li>
-        <li><a href="#save-the-date" data-nav>Save the date</a></li>
-        <li><a href="#celebrations" data-nav>The celebrations</a></li>
-        <li><a href="#venue" data-nav>The venue</a></li>
+        <li><a href="#portal" data-nav>Peacock Portal</a></li>
+        <li><a href="#mehandi" data-nav>Mehandi</a></li>
+        <li><a href="#haldi" data-nav>Haldi · Vespa Entry</a></li>
+        <li><a href="#sangeet" data-nav>Sangeet Night</a></li>
+        <li><a href="#varmala" data-nav>Lotus Varmala</a></li>
+        <li><a href="#pheras" data-nav>Phera · Mughal Arch</a></li>
+        <li><a href="#save-the-date" data-nav>Save the Date</a></li>
+        <li><a href="#venue" data-nav>The Venue</a></li>
       </ul>
       <div class="drawer-actions">
-        <button type="button" class="pill-outline-btn" id="drawerReplayBtn">Replay Opening</button>
+        <button type="button" class="pill-outline-btn" id="drawerReplayBtn">Replay Opening Gates</button>
       </div>
     </nav>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
 
-  <script src="config.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="config.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

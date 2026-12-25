@@ -1,9 +1,8 @@
 /**
  * ============================================================
- *  WEDDING INVITATION CONFIGURATION
- *  Vintage Royal Dark Green & Antique Gold Edition
- *  Edit ONLY this file to customize names, date, parents,
- *  events, and venue for the client.
+ *  SARANSH & POONAM — 3D CINEMATIC WEDDING INVITATION CONFIG
+ *  Edit ONLY this file to update names, parents, dates,
+ *  events, venue, or Google Maps links.
  * ============================================================
  */
 window.INVITATION_CONFIG = {
@@ -24,91 +23,87 @@ window.INVITATION_CONFIG = {
   },
   monogram: "S & P",
 
-  // Blessings & Cover Copy
+  // Cover & Portal Copy
   coverBlessing: "शुभ विवाह",
-  heroBlessing: "॥ श्री गणेशाय नमः ॥",
+  portalTopLine: "Together",
+  portalSubLine: "With Their Families",
   pullPrompt: "Pull the pearl",
   skipLabel: "Skip opening",
 
-  // Wedding Date & Location (Calendar grid auto-updates from weddingDate!)
-  weddingDate: "2030-04-14",        // Format: YYYY-MM-DD
+  // Wedding Date & Location (Countdown + Calendar auto-update!)
+  weddingDate: "2030-04-14",
+  weddingTimeStart: "17:30",
+  weddingTimeEnd: "23:00",
   weddingDateDisplay: "14 April 2030",
   weddingDayLabel: "Sunday 14 April",
   city: "Mussoorie",
-  weddingTimeStart: "16:30",
-  weddingTimeEnd: "22:30",
 
   // Invitation Letter Copy
   invitationSalutation: "Dear family and friends,",
   invitationMessage:
-    "Come spend a royal weekend in the hills with us. We'd love your blessings as we take our seven steps together.",
-  closingLine: "With love,",
+    "Your love deserves more than just an invitation — come celebrate a royal weekend with us as we take our seven sacred steps together.",
+  closingLine: "With love & blessings,",
   closingSignature: "Both our families",
 
-  // Celebrations / Events Timeline (placeholders — edit once client shares real schedule)
-  celebrationsIntro: "Two days of heritage, blessings & timeless celebration in the misty hills.",
-  events: [
-    {
-      id: "mehendi",
-      title: "Mehendi & Lunch",
-      day: "Saturday, 13 April 2030",
-      time: "12:00 PM onwards",
+  // Event Chapters (easily editable placeholders)
+  events: {
+    mehandi: {
+      id: "mehandi",
+      title: "Mehandi",
+      subtitle: "Garden Welcome & Lunch",
+      day: "13 April 2030",
+      time: "12:00 PM Onwards",
       venue: "The Wisteria Lawn",
-      attire: "Emerald Silks & Floral Sets",
-      description: "Sunlit heritage garden lunch, folk melodies, jasmine garlands, and bridal henna.",
+      description: "Sunlit emerald lawns, bridal henna, fresh jasmine garlands & live folk melodies.",
       startISO: "2030-04-13T12:00:00",
-      endISO: "2030-04-13T16:30:00",
-      icon: "leaf"
+      endISO: "2030-04-13T16:30:00"
     },
-    {
-      id: "sangeet",
-      title: "Sangeet & Cocktail",
-      day: "Saturday, 13 April 2030",
-      time: "7:30 PM onwards",
-      venue: "The Glasshouse Terrace",
-      attire: "Vintage Gold & Velvet Eveningwear",
-      description: "An evening of royal dance performances, warm toasts, and lanterns under the stars.",
-      startISO: "2030-04-13T19:30:00",
-      endISO: "2030-04-14T00:00:00",
-      icon: "sparkle"
-    },
-    {
+    haldi: {
       id: "haldi",
-      title: "Haldi Morning",
-      day: "Sunday, 14 April 2030",
-      time: "9:30 AM onwards",
+      title: "Haldi",
+      subtitle: "Marigold Morning Parade",
+      day: "14 April 2030",
+      time: "9:30 AM Onwards",
       venue: "The Courtyard Gardens",
-      attire: "Marigold, Ivory & Antique Gold",
-      description: "Turmeric blessings, marigold showers, and morning chai overlooking the valley.",
+      description: "Marigold showers, Vespa entry, laughter & sunlit blessings.",
       startISO: "2030-04-14T09:30:00",
-      endISO: "2030-04-14T12:00:00",
-      icon: "sun"
+      endISO: "2030-04-14T12:00:00"
     },
-    {
-      id: "wedding",
-      title: "Baraat & Pheras",
-      day: "Sunday, 14 April 2030",
-      time: "4:30 PM · Muhurat 5:30 PM",
+    sangeet: {
+      id: "sangeet",
+      title: "Sangeet",
+      subtitle: "Starlit Cocktail Night",
+      day: "13 April 2030",
+      time: "7:30 PM Onwards",
+      venue: "The Glasshouse Terrace",
+      description: "Glamorous performances, champagne toasts & dancing under golden spotlights.",
+      startISO: "2030-04-13T19:30:00",
+      endISO: "2030-04-14T00:00:00"
+    },
+    varmala: {
+      id: "varmala",
+      title: "Varmala",
+      subtitle: "Under the Glowing Lotus",
+      day: "14 April 2030",
+      time: "5:30 PM Muhurat",
+      venue: "The Mirror Pool Pavilion",
+      description: "Two hearts meeting at twilight surrounded by floating candles & timeless vows.",
+      startISO: "2030-04-14T17:30:00",
+      endISO: "2030-04-14T18:45:00"
+    },
+    phera: {
+      id: "phera",
+      title: "Phera",
+      subtitle: "Seven Sacred Vows",
+      day: "14 April 2030",
+      time: "7:30 PM Onwards",
       venue: "The Royal Garden Mandap",
-      attire: "Traditional Heritage Attire",
-      description: "Grand royal procession at dusk followed by the seven sacred vows beneath candlelit arches.",
-      startISO: "2030-04-14T16:30:00",
-      endISO: "2030-04-14T19:30:00",
-      icon: "mandap"
-    },
-    {
-      id: "reception",
-      title: "Reception Dinner",
-      day: "Sunday, 14 April 2030",
-      time: "8:00 PM onwards",
-      venue: "The Grand Ballroom",
-      attire: "Regal Formal & Heirlooms",
-      description: "Celebrate our first evening together over a curated royal feast and live strings.",
-      startISO: "2030-04-14T20:00:00",
-      endISO: "2030-04-14T23:30:00",
-      icon: "goblet"
+      description: "Join us as we take the seven sacred vows of love, trust, and companionship.",
+      closing: "Your presence and blessings will make our evening truly unforgettable.",
+      startISO: "2030-04-14T19:30:00",
+      endISO: "2030-04-14T22:30:00"
     }
-  ],
+  },
 
   // Venue & Travel
   venue: {
@@ -120,7 +115,6 @@ window.INVITATION_CONFIG = {
     stayNote: "Guest suites have been reserved on-site for 13–15 April 2030."
   },
 
-  // Footer
   hashtags: "#SaranshWedsPoonam",
   timezone: "Asia/Kolkata"
 };
