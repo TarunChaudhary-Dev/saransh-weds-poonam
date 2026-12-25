@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#d8bedf" />
+  <meta name="theme-color" content="#0e2b24" />
   <title>Saransh &amp; Poonam — Wedding Invitation</title>
-  <meta name="description" content="Wedding Invitation for Saransh & Poonam" />
+  <meta name="description" content="Royal Wedding Invitation for Saransh & Poonam" />
 
   <!-- Open Graph preview for WhatsApp / Instagram link sharing -->
   <meta property="og:title" content="Saransh & Poonam — Wedding Invitation" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://tarunchaudhary-dev.github.io/saransh-weds-poonam/assets/hero_couple_mandap.jpg" />
 
-  <!-- Google Fonts matching luxury editorial invitation typography -->
+  <!-- Google Fonts matching vintage royal editorial invitation typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -21,35 +21,35 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body class="locked">
-  <!-- Ambient desktop backdrop (hidden on narrow mobile screens) -->
+  <!-- Ambient desktop backdrop (hidden on mobile screens) -->
   <div class="desktop-backdrop" aria-hidden="true"></div>
 
-  <!-- Main Mobile Invitation Canvas (full bleed on phones, centered phone frame on desktop) -->
+  <!-- Main Mobile Invitation Canvas -->
   <main class="invite-shell" id="inviteShell">
 
-    <!-- Floating rose petals overlay across scrollable canvas -->
+    <!-- Floating antique-gold dust & ivory petals overlay -->
     <canvas id="petalsCanvas" class="petals-canvas" aria-hidden="true"></canvas>
 
     <!-- ============================================================
          STAGE 1: INTERACTIVE OPENING CURTAIN ("Pull the pearl")
-         1. Pull pendant down -> bow unties, pearls relax, text fades
-         2. Double floral-peacock lavender silk doors open sideways
-         3. Gold-embroidered sheer lavender organza veil rises upward
+         1. Pull bow knot/pearl down -> antique gold ribbon bends into V
+         2. Double dark-emerald silk palace gates swing open in 3D
+         3. Gold-embroidered sheer emerald organza veil lifts upward
          ============================================================ -->
     <section class="opening-overlay" id="openingOverlay" aria-label="Wedding Invitation Cover">
-      <!-- Layer A: Sheer lavender embroidered organza curtain (under doors, above hero) -->
+      <!-- Layer A: Sheer emerald gold-embroidered organza veil -->
       <div class="organza-veil" id="organzaVeil" aria-hidden="true">
         <div class="organza-inner">
-          <img src="assets/curtain_organza.jpg" alt="" class="organza-img" />
+          <img src="assets/curtain_organza.jpg?v=5" alt="" class="organza-img" />
           <div class="organza-sheen"></div>
           <div class="organza-gold-hem"></div>
         </div>
       </div>
 
-      <!-- Layer B: Double lavender silk floral-peacock 3D swinging gates -->
+      <!-- Layer B: Double dark-emerald silk 3D swinging palace gates -->
       <div class="door-stage" id="doorStage">
         <div class="door-panel door-left" id="doorLeft">
           <div class="door-art door-art-left"></div>
@@ -65,7 +65,7 @@
         </div>
       </div>
 
-      <!-- Layer C: Cover typography + Horizontal Satin Ribbon + Pearl Swags + Bow + Pull Charm -->
+      <!-- Layer C: Cover typography + Antique Gold Elastic Ribbon + Bow + Charm -->
       <div class="cover-chrome" id="coverChrome">
         <div class="cover-header" id="coverHeader">
           <div class="ganesha-mark" aria-hidden="true">
@@ -99,32 +99,31 @@
           </p>
         </div>
 
-        <!-- Dynamic Elastic Plum Satin Ribbon + Pearl Swags + Unified Pulling Bow & Pearl Knot -->
+        <!-- Dynamic Elastic Antique Gold Satin Ribbon + Pearl Swags + Unified Bow & Pearl Knot -->
         <div class="ribbon-rig" id="ribbonRig">
-          <!-- Live bending satin ribbon SVG (pulls downward into a V when dragged!) -->
           <svg class="satin-band-svg" id="satinBandSvg" viewBox="0 0 440 260" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="satinBandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#5d2b4e"/>
-                <stop offset="26%" stop-color="#a2618c"/>
-                <stop offset="48%" stop-color="#c387b0"/>
-                <stop offset="72%" stop-color="#874370"/>
-                <stop offset="100%" stop-color="#4f2040"/>
+                <stop offset="0%" stop-color="#6e4d18"/>
+                <stop offset="26%" stop-color="#c9a24e"/>
+                <stop offset="48%" stop-color="#eed491"/>
+                <stop offset="72%" stop-color="#a87d2d"/>
+                <stop offset="100%" stop-color="#5d3f12"/>
               </linearGradient>
               <linearGradient id="satinHiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="rgba(255,228,244,0.18)"/>
-                <stop offset="50%" stop-color="rgba(255,236,246,0.48)"/>
-                <stop offset="100%" stop-color="rgba(255,228,244,0.18)"/>
+                <stop offset="0%" stop-color="rgba(255,244,210,0.2)"/>
+                <stop offset="50%" stop-color="rgba(255,248,224,0.65)"/>
+                <stop offset="100%" stop-color="rgba(255,244,210,0.2)"/>
               </linearGradient>
               <filter id="ribbonShadow" x="-5%" y="-15%" width="110%" height="145%">
-                <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#421b36" flood-opacity="0.32"/>
+                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#071914" flood-opacity="0.52"/>
               </filter>
             </defs>
             <g filter="url(#ribbonShadow)">
               <path id="satinArmLeft" d="M-8,118 Q106,118 220,118 L220,142 Q106,142 -8,142 Z" fill="url(#satinBandGrad)"/>
               <path id="satinArmRight" d="M448,118 Q334,118 220,118 L220,142 Q334,142 448,142 Z" fill="url(#satinBandGrad)"/>
-              <path id="satinHiLeft" d="M-8,123 Q106,123 220,123" fill="none" stroke="url(#satinHiGrad)" stroke-width="2.2"/>
-              <path id="satinHiRight" d="M448,123 Q334,123 220,123" fill="none" stroke="url(#satinHiGrad)" stroke-width="2.2"/>
+              <path id="satinHiLeft" d="M-8,123 Q106,123 220,123" fill="none" stroke="url(#satinHiGrad)" stroke-width="2.1"/>
+              <path id="satinHiRight" d="M448,123 Q334,123 220,123" fill="none" stroke="url(#satinHiGrad)" stroke-width="2.1"/>
             </g>
           </svg>
 
@@ -132,97 +131,75 @@
           <svg class="pearl-swags" id="pearlSwags" viewBox="0 0 440 260" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <radialGradient id="pearlGrad" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#fffdf9"/>
-                <stop offset="65%" stop-color="#f2dfd4"/>
-                <stop offset="100%" stop-color="#c9a59b"/>
+                <stop offset="0%" stop-color="#fffdf8"/>
+                <stop offset="65%" stop-color="#efe0c2"/>
+                <stop offset="100%" stop-color="#b9965d"/>
               </radialGradient>
             </defs>
-            <path id="swagThreadL1" d="M-8,132 Q110,188 220,136" fill="none" stroke="rgba(220,189,138,0.72)" stroke-width="1"/>
-            <path id="swagThreadL2" d="M-8,142 Q112,204 220,144" fill="none" stroke="rgba(220,189,138,0.58)" stroke-width="0.9"/>
-            <path id="swagThreadR1" d="M448,132 Q330,188 220,136" fill="none" stroke="rgba(220,189,138,0.72)" stroke-width="1"/>
-            <path id="swagThreadR2" d="M448,142 Q328,204 220,144" fill="none" stroke="rgba(220,189,138,0.58)" stroke-width="0.9"/>
+            <path id="swagThreadL1" d="M-8,132 Q110,188 220,136" fill="none" stroke="rgba(232,202,138,0.75)" stroke-width="1"/>
+            <path id="swagThreadL2" d="M-8,142 Q112,204 220,144" fill="none" stroke="rgba(232,202,138,0.58)" stroke-width="0.9"/>
+            <path id="swagThreadR1" d="M448,132 Q330,188 220,136" fill="none" stroke="rgba(232,202,138,0.75)" stroke-width="1"/>
+            <path id="swagThreadR2" d="M448,142 Q328,204 220,144" fill="none" stroke="rgba(232,202,138,0.58)" stroke-width="0.9"/>
             <g id="pearlDotsGroup"></g>
           </svg>
 
           <!-- Unified draggable knot assembly (BOW + PEARL CHARM pull down together!) -->
           <div class="knot-assembly" id="knotAssembly">
-            <!-- Center plum satin bow (3D image + silky CSS fallback) -->
             <div class="bow-holder" id="bowHolder" aria-hidden="true">
-              <img src="assets/plum_satin_bow.png" alt="" class="bow-img" id="bowImg" />
+              <img src="assets/plum_satin_bow.png?v=5" alt="" class="bow-img" id="bowImg" />
               <svg class="bow-svg-fallback" id="bowFallback" viewBox="0 0 260 150" aria-hidden="true">
                 <defs>
                   <linearGradient id="bowLeftG" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#b574a0"/>
-                    <stop offset="40%" stop-color="#87426f"/>
-                    <stop offset="80%" stop-color="#5d284b"/>
-                    <stop offset="100%" stop-color="#8b4673"/>
+                    <stop offset="0%" stop-color="#ecd18f"/>
+                    <stop offset="40%" stop-color="#b98f3a"/>
+                    <stop offset="80%" stop-color="#6e4e18"/>
+                    <stop offset="100%" stop-color="#c39a43"/>
                   </linearGradient>
                   <linearGradient id="bowRightG" x1="100%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#b574a0"/>
-                    <stop offset="40%" stop-color="#87426f"/>
-                    <stop offset="80%" stop-color="#5d284b"/>
-                    <stop offset="100%" stop-color="#8b4673"/>
+                    <stop offset="0%" stop-color="#ecd18f"/>
+                    <stop offset="40%" stop-color="#b98f3a"/>
+                    <stop offset="80%" stop-color="#6e4e18"/>
+                    <stop offset="100%" stop-color="#c39a43"/>
                   </linearGradient>
                   <linearGradient id="knotG" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#c384ae"/>
-                    <stop offset="45%" stop-color="#7c3a65"/>
-                    <stop offset="100%" stop-color="#4b1d3c"/>
+                    <stop offset="0%" stop-color="#f3dca0"/>
+                    <stop offset="45%" stop-color="#ad8330"/>
+                    <stop offset="100%" stop-color="#5d4012"/>
                   </linearGradient>
                 </defs>
                 <path d="M122 68 C108 98, 92 124, 72 146 L94 134 L106 146 C116 122, 124 96, 128 72 Z" fill="url(#bowLeftG)"/>
                 <path d="M138 68 C152 98, 168 124, 188 146 L166 134 L154 146 C144 122, 136 96, 132 72 Z" fill="url(#bowRightG)"/>
                 <path d="M125 56 C96 14, 24 8, 22 48 C20 84, 92 84, 124 64 Z" fill="url(#bowLeftG)"/>
-                <path d="M118 56 C92 32, 42 30, 42 50 C42 66, 86 68, 118 59 Z" fill="#512041" opacity="0.52"/>
                 <path d="M135 56 C164 14, 236 8, 238 48 C240 84, 168 84, 136 64 Z" fill="url(#bowRightG)"/>
-                <path d="M142 56 C168 32, 218 30, 218 50 C218 66, 174 68, 142 59 Z" fill="#512041" opacity="0.52"/>
-                <path d="M40 34 C66 20, 96 28, 116 46" stroke="rgba(255,228,242,0.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <path d="M220 34 C194 20, 164 28, 144 46" stroke="rgba(255,228,242,0.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
                 <rect x="114" y="42" width="32" height="32" rx="11" fill="url(#knotG)"/>
-                <path d="M120 48 C126 45, 134 45, 140 48" stroke="rgba(255,224,240,0.48)" stroke-width="2" fill="none" stroke-linecap="round"/>
               </svg>
             </div>
 
-            <!-- Draggable / Tappable hanging gold-pearl jhumka charm & knot hit target -->
             <button
               type="button"
               class="pearl-charm-btn"
               id="pearlCharmBtn"
-              aria-label="Pull the bow knot or pearl downward to untie and open the gates"
+              aria-label="Pull the bow knot or pearl downward to untie and open the royal gates"
             >
               <span class="charm-cord" aria-hidden="true"></span>
-              <img src="assets/jhumka_pearl_charm.png" alt="" class="charm-img" id="charmImg" />
+              <img src="assets/jhumka_pearl_charm.png?v=5" alt="" class="charm-img" id="charmImg" />
               <svg class="charm-svg-fallback" id="charmFallback" viewBox="0 0 64 92" aria-hidden="true">
                 <defs>
                   <linearGradient id="goldG" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#f5dfb3"/>
-                    <stop offset="50%" stop-color="#c99c58"/>
-                    <stop offset="100%" stop-color="#8b6232"/>
+                    <stop offset="0%" stop-color="#f7e4b6"/>
+                    <stop offset="50%" stop-color="#c99c4e"/>
+                    <stop offset="100%" stop-color="#7c5620"/>
                   </linearGradient>
                   <radialGradient id="dropPearl" cx="35%" cy="30%" r="70%">
                     <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="65%" stop-color="#f3e1da"/>
-                    <stop offset="100%" stop-color="#bfa19d"/>
+                    <stop offset="65%" stop-color="#efe0c2"/>
+                    <stop offset="100%" stop-color="#b4925e"/>
                   </radialGradient>
                 </defs>
                 <circle cx="32" cy="8" r="5" fill="none" stroke="url(#goldG)" stroke-width="2"/>
                 <path d="M26 14 L38 14 L34 22 L30 22 Z" fill="url(#goldG)"/>
                 <path d="M16 40 C16 24, 48 24, 48 40 Z" fill="url(#goldG)"/>
-                <path d="M14 40 Q32 46 50 40" stroke="#7d446c" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <circle cx="20" cy="40" r="2.2" fill="#fce8ee"/>
-                <circle cx="26" cy="42" r="2.2" fill="#fce8ee"/>
-                <circle cx="32" cy="43" r="2.2" fill="#fce8ee"/>
-                <circle cx="38" cy="42" r="2.2" fill="#fce8ee"/>
-                <circle cx="44" cy="40" r="2.2" fill="#fce8ee"/>
-                <line x1="20" y1="45" x2="20" y2="61" stroke="url(#goldG)" stroke-width="1.2"/>
-                <line x1="26" y1="46" x2="26" y2="65" stroke="url(#goldG)" stroke-width="1.2"/>
-                <line x1="32" y1="47" x2="32" y2="71" stroke="url(#goldG)" stroke-width="1.3"/>
-                <line x1="38" y1="46" x2="38" y2="65" stroke="url(#goldG)" stroke-width="1.2"/>
-                <line x1="44" y1="45" x2="44" y2="61" stroke="url(#goldG)" stroke-width="1.2"/>
-                <circle cx="20" cy="61" r="2.6" fill="url(#dropPearl)"/>
-                <circle cx="26" cy="65" r="2.8" fill="url(#dropPearl)"/>
-                <circle cx="38" cy="65" r="2.8" fill="url(#dropPearl)"/>
-                <circle cx="44" cy="61" r="2.6" fill="url(#dropPearl)"/>
-                <path d="M32 70 C27 77, 26 85, 32 87 C38 85, 37 77, 32 70 Z" fill="url(#dropPearl)"/>
+                <circle cx="32" cy="68" r="4" fill="url(#dropPearl)"/>
               </svg>
               <span class="charm-glow" aria-hidden="true"></span>
             </button>
@@ -241,11 +218,11 @@
     </section>
 
     <!-- ============================================================
-         STAGE 2: HERO COUPLE & MUSSOORIE MANDAP
+         STAGE 2: HERO COUPLE & VINTAGE ROYAL EMERALD MANDAP
          ============================================================ -->
     <section class="hero-section" id="hero">
       <div class="hero-bg-wrap">
-        <img src="assets/hero_couple_mandap.jpg" alt="Saransh and Poonam overlooking a floral garden mandap" class="hero-img" id="heroImg" />
+        <img src="assets/hero_couple_mandap.jpg?v=5" alt="Saransh and Poonam overlooking a royal candlelit emerald garden mandap" class="hero-img" id="heroImg" />
         <div class="hero-sky-veil" aria-hidden="true"></div>
       </div>
 
@@ -291,7 +268,7 @@
     </section>
 
     <!-- ============================================================
-         STAGE 3: OUR INVITATION (3D Bifold Book Card)
+         STAGE 3: OUR INVITATION (3D Bifold Heritage Folio Card)
          ============================================================ -->
     <section class="section invitation-section" id="invitation">
       <div class="section-heading reveal-up">
@@ -301,14 +278,14 @@
 
       <div class="folio-stage reveal-up" id="folioStage">
         <div class="folio-book" id="folioBook" role="button" tabindex="0" aria-label="Tap to open or close the wedding invitation card">
-          <!-- Inside Parchment Page (revealed when front cover swings open) -->
+          <!-- Inside Aged Ivory Parchment Page -->
           <div class="folio-inside">
-            <img src="assets/parchment_floral_card.jpg" alt="" class="parchment-bg" onerror="this.style.display='none'" />
+            <img src="assets/parchment_floral_card.jpg?v=5" alt="" class="parchment-bg" onerror="this.style.display='none'" />
             <div class="rose-frame">
               <div class="rose-frame-inner">
                 <p class="inv-salutation" data-bind="invitationSalutation">Dear family and friends,</p>
                 <p class="inv-body" data-bind="invitationMessage">
-                  Come spend a weekend in the hills with us. We'd love your blessings as we take our seven steps together.
+                  Come spend a royal weekend in the hills with us. We'd love your blessings as we take our seven steps together.
                 </p>
 
                 <div class="inv-divider" aria-hidden="true">
@@ -347,7 +324,7 @@
             </div>
           </div>
 
-          <!-- Front Swinging Cover (closed lavender silk peacock folio with Ganesha seal) -->
+          <!-- Front Swinging Cover (dark emerald silk & antique gold Ganesha seal) -->
           <div class="folio-cover" id="folioCover">
             <div class="folio-cover-front">
               <div class="folio-silk-art"></div>
@@ -373,10 +350,9 @@
     </section>
 
     <!-- ============================================================
-         STAGE 4: SAVE THE DATE (Arched Calendar + Gliding Heart)
+         STAGE 4: SAVE THE DATE (Arched Parchment Calendar + Gold Heart)
          ============================================================ -->
     <section class="section savedate-section" id="save-the-date">
-      <!-- Top peacock-peony decorative strip peeking down (exact match to reel!) -->
       <div class="peacock-peek-strip" aria-hidden="true"></div>
 
       <div class="section-heading reveal-up">
@@ -385,7 +361,6 @@
       </div>
 
       <div class="calendar-arch-wrap reveal-up" id="calendarWrap">
-        <!-- Plum-gold wax seal monogram sitting atop the arch -->
         <div class="monogram-wax-seal" aria-hidden="true">
           <div class="seal-rim">
             <span data-bind="monogram">S &amp; P</span>
@@ -405,11 +380,10 @@
 
             <div class="cal-grid-wrap">
               <div class="cal-grid" id="calGrid" role="grid" aria-label="Wedding month calendar"></div>
-              <!-- Gliding hand-drawn heart SVG overlay -->
               <svg class="heart-marker" id="heartMarker" viewBox="0 0 40 36" fill="none" aria-hidden="true">
                 <path
                   d="M20 33.2C18.8 32.1 4.2 21.8 3.2 12.1C2.5 5.4 7.7 1.8 13.1 2.7C16.7 3.3 19.1 5.8 20 8.5C20.9 5.8 23.3 3.3 26.9 2.7C32.3 1.8 37.5 5.4 36.8 12.1C35.8 21.8 21.2 32.1 20 33.2Z"
-                  stroke="#7b3c64"
+                  stroke="#9c752b"
                   stroke-width="2.1"
                   stroke-linecap="round"
                   stroke-linejoin="round"
@@ -429,18 +403,14 @@
     </section>
 
     <!-- ============================================================
-         STAGE 5: THE CELEBRATIONS (Matches end of reel + full itinerary!)
+         STAGE 5: THE CELEBRATIONS (Heritage Crest + Timeline)
          ============================================================ -->
     <section class="section celebrations-section" id="celebrations">
-      <div class="corner-sprig sprig-left" aria-hidden="true"></div>
-      <div class="corner-sprig sprig-right" aria-hidden="true"></div>
-
       <div class="section-heading reveal-up">
         <span class="head-serif">The</span>
         <span class="head-script">celebrations</span>
       </div>
 
-      <!-- Signature Teal-Slate Circular Crest & Hanging Tassel (exact reel motif!) -->
       <div class="crest-hanging reveal-up" aria-hidden="true">
         <div class="crest-ribbon"></div>
         <div class="crest-seal">
@@ -455,25 +425,24 @@
         </div>
       </div>
 
-      <!-- Fluttering pastel butterfly accent -->
+      <!-- Fluttering antique gold & emerald butterfly -->
       <svg class="butterfly-accent" viewBox="0 0 42 36" fill="none" aria-hidden="true">
-        <path d="M21 18 C14 4, 2 5, 4 17 C5 24, 15 24, 21 18 Z" fill="#d9a8c1" fill-opacity="0.72" stroke="#7d4a69" stroke-width="0.9"/>
-        <path d="M21 18 C28 4, 40 5, 38 17 C37 24, 27 24, 21 18 Z" fill="#c9a8d8" fill-opacity="0.72" stroke="#7d4a69" stroke-width="0.9"/>
-        <path d="M21 19 C15 21, 9 28, 12 32 C15 35, 20 29, 21 19 Z" fill="#eac2d2" fill-opacity="0.8" stroke="#7d4a69" stroke-width="0.8"/>
-        <path d="M21 19 C27 21, 33 28, 30 32 C27 35, 22 29, 21 19 Z" fill="#e0c2e6" fill-opacity="0.8" stroke="#7d4a69" stroke-width="0.8"/>
-        <path d="M21 12v14" stroke="#5d3850" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M21 18 C14 4, 2 5, 4 17 C5 24, 15 24, 21 18 Z" fill="#d9b66b" fill-opacity="0.72" stroke="#f0d8a0" stroke-width="0.9"/>
+        <path d="M21 18 C28 4, 40 5, 38 17 C37 24, 27 24, 21 18 Z" fill="#2c6958" fill-opacity="0.78" stroke="#f0d8a0" stroke-width="0.9"/>
+        <path d="M21 19 C15 21, 9 28, 12 32 C15 35, 20 29, 21 19 Z" fill="#c79e4a" fill-opacity="0.78" stroke="#f0d8a0" stroke-width="0.8"/>
+        <path d="M21 19 C27 21, 33 28, 30 32 C27 35, 22 29, 21 19 Z" fill="#1e4e41" fill-opacity="0.82" stroke="#f0d8a0" stroke-width="0.8"/>
+        <path d="M21 12v14" stroke="#f0d8a0" stroke-width="1.2" stroke-linecap="round"/>
       </svg>
 
       <p class="section-lead reveal-up" data-bind="celebrationsIntro">
-        Two days of colour, music &amp; blessings in the misty hills of Mussoorie.
+        Two days of heritage, blessings &amp; timeless celebration in the misty hills.
       </p>
 
-      <!-- Dynamically populated wedding event cards -->
       <div class="events-timeline" id="eventsTimeline"></div>
     </section>
 
     <!-- ============================================================
-         STAGE 6: VENUE, TRAVEL & WARDROBE PALETTE
+         STAGE 6: THE VENUE
          ============================================================ -->
     <section class="section venue-section" id="venue">
       <div class="section-heading reveal-up">
@@ -483,7 +452,7 @@
 
       <div class="venue-card reveal-up">
         <div class="venue-img-wrap">
-          <img src="assets/venue_mussoorie.jpg" alt="Mussoorie hillside wedding venue illustration" class="venue-img" id="venueImg" />
+          <img src="assets/venue_mussoorie.jpg?v=5" alt="Vintage heritage palace wedding venue illustration" class="venue-img" id="venueImg" />
         </div>
         <div class="venue-body">
           <h3 class="venue-name" data-bind="venue.name">The Savoy Heritage Estate</h3>
@@ -530,19 +499,7 @@
       <button type="button" class="underline-action footer-replay" id="footerReplayBtn">Replay opening curtain</button>
     </footer>
 
-    <!-- ============================================================
-         PERSISTENT FLOATING CONTROLS (Music, Replay / Menu)
-         ============================================================ -->
-    <button type="button" class="fab-btn fab-left" id="musicBtn" aria-label="Play background music" aria-pressed="false">
-      <svg class="icon-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 18V6l11-2v12"/>
-        <circle cx="6.5" cy="18" r="2.5"/>
-        <circle cx="17.5" cy="16" r="2.5"/>
-      </svg>
-      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
-
-    <!-- Right FAB switches from Replay (on Hero) to Menu (on scroll sections), matching reel! -->
+    <!-- Floating Replay / Menu button ONLY (Audio completely removed per client request) -->
     <button type="button" class="fab-btn fab-right" id="rightFabBtn" aria-label="Replay opening animation">
       <svg class="icon-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
@@ -570,19 +527,14 @@
         <li><a href="#venue" data-nav>The venue</a></li>
       </ul>
       <div class="drawer-actions">
-        <button type="button" class="pill-outline-btn" id="drawerMusicBtn">Toggle Music</button>
         <button type="button" class="pill-outline-btn" id="drawerReplayBtn">Replay Opening</button>
       </div>
     </nav>
 
-    <!-- Toast Notification -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <!-- Optional Client MP3 Audio (auto-falls back to Web Audio melody if missing) -->
-    <audio id="bgAudio" preload="none" loop></audio>
   </main>
 
-  <script src="config.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="config.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

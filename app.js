@@ -1,5 +1,6 @@
 /**
- * Interactive Wedding Invitation Controller
+ * Vintage Royal Dark Green Wedding Invitation Controller
+ * Zero audio, elastic V-shape satin ribbon pull, 3D swinging palace gates.
  * Reads all editable values from window.INVITATION_CONFIG (config.js).
  */
 (() => {
@@ -27,17 +28,11 @@
 
     const mapBtn = $("#venueMapBtn");
     if (mapBtn && C.venue?.mapUrl) mapBtn.href = C.venue.mapUrl;
-
-    const bgAudio = $("#bgAudio");
-    if (bgAudio && C.musicSrc) bgAudio.src = C.musicSrc;
   }
 
   /* ---------- 2. Progressive Image Reveal for Bow & Charm ---------- */
   function wireOptionalOverlayImages() {
-    [
-      ["#bowImg", "assets/plum_satin_bow.png"],
-      ["#charmImg", "assets/jhumka_pearl_charm.png"]
-    ].forEach(([sel]) => {
+    ["#bowImg", "#charmImg"].forEach((sel) => {
       const img = $(sel);
       if (!img) return;
       const markLoaded = () => {
@@ -62,7 +57,6 @@
   const bowHolder = $("#bowHolder");
   const pullCueEl = $("#pullCue");
 
-  // Reusable pearl bead elements so live dragging runs at smooth 60fps
   let pearlNodes = [];
   function initPearlSwags() {
     const group = $("#pearlDotsGroup");
@@ -97,16 +91,11 @@
     }
   }
 
-  /**
-   * pullPx (0..130): bends the ENTIRE horizontal satin band into a silk V,
-   * droops the pearl swags dynamically, pulls the bow knot & charm down
-   * together, and tightens the bow loops inward like a real untied ribbon.
-   */
   function updateRibbonPhysics(pullPx) {
     const p = Math.max(0, Math.min(130, pullPx));
     const norm = Math.min(1, p / 90);
-    const knotY = 130 + p;                 // center knot Y inside 260px viewBox
-    const halfBand = 12;                   // satin thickness 24px
+    const knotY = 130 + p;
+    const halfBand = 12;
     const sideY = 130 - halfBand + p * 0.14;
     const ctrlY = 130 - halfBand + p * 0.62;
     const ctrlBotY = ctrlY + halfBand * 2;
@@ -126,7 +115,6 @@
       satinHiRight.setAttribute("d", `M448,${(sideY + 5).toFixed(1)} Q330,${(ctrlY + 5).toFixed(1)} 220,${(knotTop + 4).toFixed(1)}`);
     }
 
-    // Pearl swags follow the pulled knot & droop softly
     const l1 = [[-8, 132 + p * 0.14], [110, 188 + p * 0.92], [220, knotY + 6]];
     const l2 = [[-8, 142 + p * 0.14], [112, 204 + p * 1.0], [220, knotY + 14]];
     const r1 = [[448, 132 + p * 0.14], [330, 188 + p * 0.92], [220, knotY + 6]];
@@ -144,7 +132,6 @@
       setBeadsOnQuad(pearlNodes[3], ...r2);
     }
 
-    // Move the ENTIRE bow + pearl charm down together & cinch bow loops tightly inward!
     if (knotAssembly) {
       knotAssembly.style.setProperty("--knot-y", `${p.toFixed(1)}px`);
       knotAssembly.style.setProperty("--bow-sx", (1 - norm * 0.28).toFixed(3));
@@ -167,101 +154,7 @@
     toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
   }
 
-  /* ---------- 5. Ambient Music (Client MP3 or Web Audio Santoor Melody) ---------- */
-  let isPlaying = false;
-  let audioMode = null; // "file" | "synth"
-  let audioCtx = null;
-  let synthTimer = null;
-  let noteStep = 0;
-
-  // Gentle Raag Yaman-inspired pentatonic wedding notes (Hz)
-  const MELODY = [261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63, 293.66, 369.99, 440.0, 392.0, 329.63, 293.66, 261.63, 329.63];
-
-  function playSynthNote() {
-    if (!audioCtx || !isPlaying) return;
-    const now = audioCtx.currentTime;
-    const freq = MELODY[noteStep % MELODY.length];
-    const osc = audioCtx.createOscillator();
-    const osc2 = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "triangle";
-    osc2.type = "sine";
-    osc.frequency.setValueAtTime(freq, now);
-    osc2.frequency.setValueAtTime(freq * 2, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(1600, now);
-    osc.connect(filter);
-    osc2.connect(filter);
-    filter.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc2.start(now);
-    osc.stop(now + 1.9);
-    osc2.stop(now + 1.9);
-    noteStep++;
-  }
-
-  function updateMusicUI() {
-    const btn = $("#musicBtn");
-    if (btn) {
-      btn.classList.toggle("playing", isPlaying);
-      btn.setAttribute("aria-pressed", String(isPlaying));
-      btn.setAttribute("aria-label", isPlaying ? "Pause background music" : "Play background music");
-    }
-    const dBtn = $("#drawerMusicBtn");
-    if (dBtn) dBtn.textContent = isPlaying ? "Pause Music" : "Play Music";
-  }
-
-  async function startMusic(silent = false) {
-    if (isPlaying) return;
-    const bgAudio = $("#bgAudio");
-    try {
-      if (bgAudio && C.musicSrc && audioMode !== "synth") {
-        await bgAudio.play();
-        audioMode = "file";
-        isPlaying = true;
-        updateMusicUI();
-        return;
-      }
-    } catch {
-      // Missing file or autoplay restricted -> fall back to gentle Web Audio synth
-    }
-
-    try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") await audioCtx.resume();
-      audioMode = "synth";
-      isPlaying = true;
-      updateMusicUI();
-      playSynthNote();
-      synthTimer = setInterval(playSynthNote, 780);
-    } catch {
-      if (!silent) showToast("Tap the music note to enable sound");
-    }
-  }
-
-  function stopMusic() {
-    const bgAudio = $("#bgAudio");
-    if (bgAudio) bgAudio.pause();
-    clearInterval(synthTimer);
-    synthTimer = null;
-    isPlaying = false;
-    updateMusicUI();
-  }
-
-  function toggleMusic() {
-    if (isPlaying) {
-      stopMusic();
-    } else {
-      startMusic(false);
-    }
-  }
-
-  /* ---------- 6. Opening Curtain Physics ("Pull the pearl") ---------- */
+  /* ---------- 5. Opening Curtain Physics ("Pull the pearl") ---------- */
   const overlay = $("#openingOverlay");
   const doorStage = $("#doorStage");
   const organzaVeil = $("#organzaVeil");
@@ -305,30 +198,12 @@
     openingStarted = true;
     clearOpenTimers();
 
-    // Unlock ambient audio on first gesture
-    startMusic(true);
-
-    // Visibly pull the knot & ribbon downward into a deep V before untying & opening gates!
     const pullMs = fromDrag ? 220 : 520;
     animatePullTo(96, pullMs, () => {
-      // Phase 1: ribbon unties & fades out right as the gates start swinging!
       overlay.classList.add("untying");
 
-      // Phase 2: 3D double palace gates swing open immediately!
-      openTimers.push(
-        setTimeout(() => {
-          doorStage.classList.add("open");
-        }, 120)
-      );
-
-      // Phase 3: sheer embroidered lavender organza veil rises straight up
-      openTimers.push(
-        setTimeout(() => {
-          organzaVeil.classList.add("rise");
-        }, 900)
-      );
-
-      // Phase 4: hero reveals + petals drift + page unlocks
+      openTimers.push(setTimeout(() => doorStage.classList.add("open"), 120));
+      openTimers.push(setTimeout(() => organzaVeil.classList.add("rise"), 900));
       openTimers.push(
         setTimeout(() => {
           document.body.classList.remove("locked");
@@ -336,12 +211,7 @@
           $("#petalsCanvas")?.classList.add("active");
         }, 1480)
       );
-
-      openTimers.push(
-        setTimeout(() => {
-          overlay.classList.add("finished");
-        }, 2550)
-      );
+      openTimers.push(setTimeout(() => overlay.classList.add("finished"), 2550));
     });
   }
 
@@ -362,7 +232,6 @@
     document.body.classList.add("locked");
     $("#petalsCanvas")?.classList.remove("active");
 
-    // Reset book & heart animations so they replay fresh
     folioOpenedOnce = false;
     $("#folioBook")?.classList.remove("open");
     heartPlayedOnce = false;
@@ -370,11 +239,9 @@
     $("#heartMarker")?.classList.remove("visible", "settled");
   }
 
-  // Unified pointer drag / pull gesture on BOTH the bow knot AND the hanging pearl charm!
   let dragStartY = 0;
   let dragging = false;
   let moved = 0;
-  let activeDragTarget = null;
 
   const onDragStart = (e) => {
     if (openingStarted) return;
@@ -385,15 +252,13 @@
     dragging = true;
     moved = 0;
     dragStartY = e.clientY;
-    activeDragTarget = e.currentTarget;
     charmBtn.classList.add("dragging");
-    activeDragTarget.setPointerCapture?.(e.pointerId);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
   };
 
   const onDragMove = (e) => {
     if (!dragging || openingStarted) return;
     const rawDy = Math.max(0, e.clientY - dragStartY);
-    // Gentle rubbery stretch curve so pulling the ribbon feels tactile & alive
     const resisted = rawDy <= 90 ? rawDy * 0.92 : 82.8 + (rawDy - 90) * 0.4;
     currentPull = Math.min(115, resisted);
     moved = Math.max(moved, rawDy);
@@ -411,10 +276,8 @@
     dragging = false;
     charmBtn.classList.remove("dragging");
     if (moved < 10) {
-      // Friendly tap triggers the FULL visible ribbon-pull-down -> gate-open sequence!
       triggerOpeningReveal(false);
     } else if (currentPull < 58) {
-      // Smooth elastic snap-back if user lets go early
       animatePullTo(0, 320, () => {
         if (pullCueEl) pullCueEl.style.opacity = "";
       });
@@ -430,12 +293,11 @@
   });
   skipBtn.addEventListener("click", () => triggerOpeningReveal(false));
 
-  /* ---------- 7. Hero Scroll Pill ---------- */
   $("#toInvitationBtn")?.addEventListener("click", () => {
     $("#invitation")?.scrollIntoView({ behavior: "smooth" });
   });
 
-  /* ---------- 8. Floating Petals Canvas ---------- */
+  /* ---------- 6. Floating Antique-Gold Dust & Ivory Petals ---------- */
   function initPetals() {
     const canvas = $("#petalsCanvas");
     if (!canvas) return;
@@ -454,25 +316,26 @@
     resize();
     window.addEventListener("resize", resize);
 
-    const petals = Array.from({ length: 18 }, (_, i) => ({
+    const particles = Array.from({ length: 22 }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 3.5 + Math.random() * 4.2,
-      vy: 0.35 + Math.random() * 0.55,
-      vx: (Math.random() - 0.5) * 0.4,
+      r: i % 2 === 0 ? 1.8 + Math.random() * 1.8 : 3.2 + Math.random() * 3.4,
+      vy: 0.25 + Math.random() * 0.45,
+      vx: (Math.random() - 0.5) * 0.35,
       rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 0.025,
+      vrot: (Math.random() - 0.5) * 0.02,
       sway: Math.random() * Math.PI * 2,
-      color: i % 3 === 0 ? "rgba(215, 173, 212, 0.55)" : "rgba(235, 176, 198, 0.62)"
+      goldSpark: i % 2 === 0,
+      color: i % 2 === 0 ? "rgba(238, 210, 140, 0.58)" : "rgba(244, 232, 204, 0.34)"
     }));
 
     function tick() {
       ctx.clearRect(0, 0, w, h);
       if (document.body.classList.contains("revealed")) {
-        petals.forEach((p) => {
-          p.sway += 0.014;
+        particles.forEach((p) => {
+          p.sway += 0.015;
           p.y += p.vy;
-          p.x += p.vx + Math.sin(p.sway) * 0.35;
+          p.x += p.vx + Math.sin(p.sway) * 0.3;
           p.rot += p.vrot;
           if (p.y > h + 16) {
             p.y = -14;
@@ -483,7 +346,11 @@
           ctx.rotate(p.rot);
           ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2);
+          if (p.goldSpark) {
+            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+          } else {
+            ctx.ellipse(0, 0, p.r, p.r * 0.54, 0, 0, Math.PI * 2);
+          }
           ctx.fill();
           ctx.restore();
         });
@@ -493,7 +360,7 @@
     tick();
   }
 
-  /* ---------- 9. 3D Book Card ("Our invitation") ---------- */
+  /* ---------- 7. 3D Book Card ("Our invitation") ---------- */
   const folioBook = $("#folioBook");
   let folioOpenedOnce = false;
   folioBook?.addEventListener("click", () => folioBook.classList.toggle("open"));
@@ -504,11 +371,11 @@
     }
   });
 
-  /* ---------- 10. Dynamic "Save the date" Calendar + Gliding Heart ---------- */
+  /* ---------- 8. Dynamic "Save the date" Calendar + Gliding Heart ---------- */
   let heartPlayedOnce = false;
   let targetDayNum = 14;
   let targetYear = 2030;
-  let targetMonthIdx = 3; // April
+  let targetMonthIdx = 3;
 
   function buildCalendar() {
     const raw = C.weddingDate || "2030-04-14";
@@ -542,7 +409,6 @@
       grid.appendChild(cell);
     }
 
-    // Wire Google Calendar direct URL
     const gcalLink = $("#gcalLink");
     if (gcalLink) {
       const startCompact = formatICSDate(raw, C.weddingTimeStart || "16:30");
@@ -575,7 +441,6 @@
     const selectedDayLabel = $("#calSelectedDay");
     if (!marker) return;
 
-    // Choreographed hop sequence matching reference reel before landing on wedding date
     const totalDays = new Date(targetYear, targetMonthIdx + 1, 0).getDate();
     const hops = [5, 16, 23, 24, 26, Math.min(30, totalDays), 22].filter((d) => d <= totalDays && d !== targetDayNum);
     hops.push(targetDayNum);
@@ -601,11 +466,9 @@
     if (heartPlayedOnce) moveHeartToDay(targetDayNum);
   });
 
-  /* ---------- 11. Real .ICS Calendar Download Helper ---------- */
+  /* ---------- 9. Real .ICS Calendar Export ---------- */
   function formatICSDate(dateStr, timeStr = "16:30") {
-    const cleanDate = dateStr.replace(/-/g, "");
-    const cleanTime = timeStr.replace(/:/g, "") + "00";
-    return `${cleanDate}T${cleanTime}`;
+    return `${dateStr.replace(/-/g, "")}T${timeStr.replace(/:/g, "")}00`;
   }
 
   function downloadICS({ title, startISO, endISO, location, description, filename }) {
@@ -648,7 +511,7 @@
     });
   });
 
-  /* ---------- 12. Celebrations Timeline & Palette ---------- */
+  /* ---------- 10. Celebrations Timeline ---------- */
   const EVENT_ICONS = {
     leaf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c1-9 7-14 14-14 0 7-5 13-14 14z"/><path d="M5 19l9-9"/></svg>`,
     sparkle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 6.3L20.5 11.5l-6.3 2.2L12 20l-2.2-6.3L3.5 11.5l6.3-2.2z"/></svg>`,
@@ -659,43 +522,42 @@
 
   function renderEvents() {
     const timeline = $("#eventsTimeline");
-    if (timeline && Array.isArray(C.events)) {
-      timeline.innerHTML = "";
-      C.events.forEach((ev) => {
-        const card = document.createElement("article");
-        card.className = "event-card reveal-up";
-        card.innerHTML = `
-          <div class="event-icon-circle">${EVENT_ICONS[ev.icon] || EVENT_ICONS.sparkle}</div>
-          <h3 class="event-title">${ev.title}</h3>
-          <p class="event-datetime">${ev.day} · ${ev.time}</p>
-          <p class="event-venue-line">${ev.venue}</p>
-          <p class="event-desc">${ev.description}</p>
-          <div class="event-meta-row">
-            <span class="attire-pill">${ev.attire}</span>
-            <button type="button" class="mini-cal-btn" data-ev-cal="${ev.id}">+ Calendar</button>
-          </div>
-        `;
-        timeline.appendChild(card);
-      });
+    if (!timeline || !Array.isArray(C.events)) return;
+    timeline.innerHTML = "";
+    C.events.forEach((ev) => {
+      const card = document.createElement("article");
+      card.className = "event-card reveal-up";
+      card.innerHTML = `
+        <div class="event-icon-circle">${EVENT_ICONS[ev.icon] || EVENT_ICONS.sparkle}</div>
+        <h3 class="event-title">${ev.title}</h3>
+        <p class="event-datetime">${ev.day} · ${ev.time}</p>
+        <p class="event-venue-line">${ev.venue}</p>
+        <p class="event-desc">${ev.description}</p>
+        <div class="event-meta-row">
+          <span class="attire-pill">${ev.attire}</span>
+          <button type="button" class="mini-cal-btn" data-ev-cal="${ev.id}">+ Calendar</button>
+        </div>
+      `;
+      timeline.appendChild(card);
+    });
 
-      $$("[data-ev-cal]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const ev = C.events.find((x) => x.id === btn.dataset.evCal);
-          if (!ev) return;
-          downloadICS({
-            title: `${C.bride.firstName} & ${C.groom.firstName} — ${ev.title}`,
-            startISO: ev.startISO,
-            endISO: ev.endISO,
-            location: `${ev.venue}, ${C.venue?.name || ""}, ${C.city || ""}`,
-            description: `${ev.description} | Attire: ${ev.attire}`,
-            filename: `${ev.id}-${C.bride.firstName}-${C.groom.firstName}.ics`.toLowerCase()
-          });
+    $$("[data-ev-cal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ev = C.events.find((x) => x.id === btn.dataset.evCal);
+        if (!ev) return;
+        downloadICS({
+          title: `${C.bride.firstName} & ${C.groom.firstName} — ${ev.title}`,
+          startISO: ev.startISO,
+          endISO: ev.endISO,
+          location: `${ev.venue}, ${C.venue?.name || ""}, ${C.city || ""}`,
+          description: `${ev.description} | Attire: ${ev.attire}`,
+          filename: `${ev.id}-${C.bride.firstName}-${C.groom.firstName}.ics`.toLowerCase()
         });
       });
-    }
+    });
   }
 
-  /* ---------- 14. Scroll Observers & Floating Chrome ---------- */
+  /* ---------- 11. Scroll Observers & Floating Chrome ---------- */
   function setupObservers() {
     const revealObs = new IntersectionObserver(
       (entries) => {
@@ -710,7 +572,6 @@
     );
     $$(".reveal-up").forEach((el) => revealObs.observe(el));
 
-    // Auto-open bifold invitation card when scrolled cleanly into view
     const folioStage = $("#folioStage");
     if (folioStage) {
       const folioObs = new IntersectionObserver(
@@ -727,7 +588,6 @@
       folioObs.observe(folioStage);
     }
 
-    // Trigger animated heart hopping on calendar when Save the Date scrolls into view
     const calWrap = $("#calendarWrap");
     if (calWrap) {
       const calObs = new IntersectionObserver(
@@ -743,7 +603,6 @@
       calObs.observe(calWrap);
     }
 
-    // Right floating button: Replay on Hero -> Hamburger Menu on scroll sections
     const rightFab = $("#rightFabBtn");
     const heroSection = $("#hero");
     if (rightFab && heroSection) {
@@ -759,7 +618,7 @@
     }
   }
 
-  /* ---------- 15. Navigation Drawer ---------- */
+  /* ---------- 12. Navigation Drawer ---------- */
   const drawer = $("#navDrawer");
   const backdrop = $("#drawerBackdrop");
   function openDrawer() {
@@ -786,13 +645,10 @@
     a.addEventListener("click", (e) => {
       e.preventDefault();
       closeDrawer();
-      const target = $(a.getAttribute("href"));
-      target?.scrollIntoView({ behavior: "smooth" });
+      $(a.getAttribute("href"))?.scrollIntoView({ behavior: "smooth" });
     });
   });
 
-  $("#musicBtn")?.addEventListener("click", toggleMusic);
-  $("#drawerMusicBtn")?.addEventListener("click", toggleMusic);
   $("#drawerReplayBtn")?.addEventListener("click", replayOpening);
   $("#footerReplayBtn")?.addEventListener("click", replayOpening);
 
